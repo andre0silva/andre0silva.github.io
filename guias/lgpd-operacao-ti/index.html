@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LGPD na operação de TI · Guias · André Ferreira</title>
+<meta name="description" content="Guia em português sobre LGPD na operação de TI: papel da TI, inventário de dados e sistemas, controles de segurança, atendimento a titulares, retenção e descarte, operadores, incidentes e evidências.">
+<meta property="og:title" content="LGPD na operação de TI · Guias · André Ferreira">
+<meta property="og:description" content="Guia em português sobre LGPD na operação de TI: papel da TI, inventário de dados e sistemas, controles de segurança, atendimento a titulares, retenção e descarte, operadores, incidentes e evidências.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://andre0silva.github.io/guias/lgpd-operacao-ti/">
+<meta property="og:image" content="https://andre0silva.github.io/assets/andre.jpg">
+<link rel="canonical" href="https://andre0silva.github.io/guias/lgpd-operacao-ti/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232d2a27'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='14' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EAF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css?v=20261030d">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</svg>
+<div class="frame">
+<header class="in top">
+  <a class="logo" href="../../" aria-label="André Ferreira, início">A<span>/</span>F</a>
+  <nav aria-label="Seções"><a href="../../#projetos">Projetos</a><a href="../../artigos/">Artigos</a><a href="../" aria-current="page">Guias</a><a href="../../#contato">Contato</a></nav>
+</header>
+<main class="in">
+<style>
+.guide-wrap{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:48px;padding-bottom:clamp(48px,7vw,80px)}
+.gtoc{position:sticky;top:20px;align-self:start;font-size:.88rem;border-left:2px solid var(--line);padding-left:16px}
+.gtoc ol{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.gtoc a{color:var(--muted);text-decoration:none}
+.gtoc a:hover,.gtoc a.on{color:var(--accent)}
+.gbody{min-width:0;max-width:78ch}
+.gbody h2{font-size:clamp(1.45rem,2.8vw,1.85rem);font-weight:800;margin:56px 0 14px;display:flex;gap:12px;align-items:baseline}
+.gbody h2 .n{font-family:var(--mono);font-size:.8rem;color:var(--mark);font-weight:500;letter-spacing:.06em}
+.gbody h3{font-size:1.12rem;font-weight:700;margin:28px 0 10px}
+.gbody p{margin:0 0 14px}
+.gbody ul,.gbody ol{margin:0 0 16px;padding-left:22px}
+.gbody li{margin-bottom:7px}
+.gbody li::marker{color:var(--mark)}
+.mpath{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;font-family:var(--mono);font-size:.82rem;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 8px;vertical-align:1px}
+.mpath b{font-weight:500}
+.mpath i{font-style:normal;color:var(--mark)}
+code{font-family:var(--mono);font-size:.86em;background:var(--panel);border-radius:4px;padding:1px 5px}
+.call{border-left:3px solid var(--accent);background:var(--mark-soft);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0}
+.call.warn{border-color:var(--mark);background:#fff0e6}
+.call.ok{border-color:var(--sage);background:var(--accent-soft)}
+.call b.t{display:block;margin-bottom:4px}
+.call p:last-child,.call ul:last-child{margin-bottom:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0 22px}
+.tbl table{border-collapse:collapse;width:100%;font-size:.93rem}
+.tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--panel)}
+.tbl tr:last-child td{border-bottom:0}
+.steps{list-style:none;padding:0!important;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding-left:46px;margin-bottom:18px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:.9rem}
+.steps>li>b:first-child{display:block}
+.led{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:-1px;box-shadow:0 0 0 2px rgba(0,0,0,.06)}
+.diagram{background:var(--panel);border-radius:12px;padding:18px;margin:16px 0 22px}
+.diagram svg{display:block;width:100%;height:auto}
+.intro-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.checklist{list-style:none;padding:0!important;display:grid;gap:6px}
+.checklist li{margin:0}
+.checklist label{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border-radius:8px;padding:9px 12px;cursor:pointer}
+.checklist input{margin-top:5px;accent-color:var(--mark)}
+.checklist input:checked+span{color:var(--muted);text-decoration:line-through}
+.ck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 14px;font-size:.92rem;color:var(--muted)}
+.ck-bar button{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 10px;cursor:pointer}
+@media (max-width:900px){.guide-wrap{grid-template-columns:minmax(0,1fr)}.gtoc{display:none}}
+@media print{.gtoc,.ck-bar button{display:none}.guide-wrap{grid-template-columns:1fr}.gbody h2{break-after:avoid}.tbl,.call{break-inside:avoid}}
+
+
+.diagram{background:#fff;border:1px solid var(--line)}
+.diagram figcaption{font-size:.82rem;color:var(--muted);margin-top:8px}
+.qa{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;background:var(--card)}
+.qa summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;display:flex;gap:10px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"+";font-family:var(--mono);color:var(--mark);width:12px;flex:none}
+.qa[open] summary::before{content:"\2212"}
+.qa div{padding:0 14px 12px 36px}
+.qa div p:last-child{margin-bottom:0}
+pre.cli{font-family:var(--mono);font-size:.82rem;line-height:1.55;background:var(--ink);color:var(--on-ink);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px}
+pre.cli .c{color:#cfe8d4}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 20px}
+.kv div{background:var(--panel);border-radius:10px;padding:12px 14px}
+.kv b{display:block;font-family:var(--display);font-stretch:112%;font-size:1.25rem}
+.kv span{font-size:.84rem;color:var(--muted)}
+
+</style>
+
+<div class="ph" style="padding-bottom:12px">
+<p class="crumb"><a href="../../">Início</a> / <a href="../">Guias</a> / <a href="../#governanca-processos">Governança e processos</a> / LGPD na TI</p>
+<span class="chip">Governança e processos</span> <span class="chip m">Nível Pleno</span>
+<h1 style="margin-top:12px">LGPD na operação de TI: o que a infraestrutura precisa entregar</h1>
+<p class="sub">Mapeamento de dados, controles técnicos, direitos dos titulares, retenção, fornecedores e resposta a incidente com comunicação à ANPD.</p>
+<div class="intro-meta"><span class="chip m">LGPD</span><span class="chip m">Privacidade</span><span class="chip m">ANPD</span><span class="chip m">Segurança</span><span class="chip m">Governança</span></div>
+<span class="bar"></span>
+</div>
+
+<div class="guide-wrap">
+<article class="gbody">
+
+<div class="kv"><div><b>Pleno</b><span>nível</span></div><div><b>3 dias úteis</b><span>prazo de comunicação à ANPD (Res. 15/2024)</span></div><div><b>RIPD</b><span>quando há alto risco</span></div><div><b>Anual</b><span>revisão do inventário</span></div></div>
+<h2 id="antes"><span class="n">00</span>Antes de começar</h2>
+<p>A LGPD é responsabilidade da organização, com o encarregado (DPO) e o jurídico à frente. Mas quase todas as obrigações dependem da TI: saber onde estão os dados, protegê-los, apagá-los no prazo e responder rápido a incidentes. Este guia é operacional, não parecer jurídico.</p><div class="tbl"><table><thead><tr><th>Papel</th><th>Responsabilidade</th></tr></thead><tbody><tr><td>Controlador</td><td>A empresa que decide sobre o tratamento</td></tr><tr><td>Operador</td><td>Fornecedores que tratam dados em nome da empresa (nuvem, folha, CRM)</td></tr><tr><td>Encarregado (DPO)</td><td>Canal com titulares e ANPD</td></tr><tr><td>TI</td><td>Inventário técnico, controles, retenção, logs, resposta a incidentes</td></tr></tbody></table></div>
+<h2 id="ciclo"><span class="n">01</span>Ciclo de vida do dado pessoal</h2>
+<figure class="diagram"><svg viewBox="0 0 760 196" role="img" aria-label="A TI atua em todas as etapas" font-family="'Source Sans 3',system-ui,sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#504e4b"/></marker></defs><text font-size="16" font-weight="700" fill="#2d2a27" text-anchor="start"><tspan x="24" y="30.0">A TI atua em todas as etapas</tspan></text><text font-size="12.5" font-weight="400" fill="#504e4b" text-anchor="start"><tspan x="24" y="52.0">Cada etapa tem um controle técnico associado</tspan></text><rect x="24.0" y="76" width="120.0" height="92" rx="10" fill="#fff5e3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="13.5" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="84.0" y="110.0">Coleta</tspan></text><text font-size="11.5" font-weight="400" fill="#504e4b" text-anchor="middle"><tspan x="84.0" y="130.0">Formulários,</tspan><tspan x="84.0" y="144.0">integrações</tspan></text><rect x="172.0" y="76" width="120.0" height="92" rx="10" fill="#fff5e3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="13.5" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="232.0" y="110.0">Armazenamento</tspan></text><text font-size="11.5" font-weight="400" fill="#504e4b" text-anchor="middle"><tspan x="232.0" y="130.0">Onde e com que</tspan><tspan x="232.0" y="144.0">proteção</tspan></text><rect x="320.0" y="76" width="120.0" height="92" rx="10" fill="#fff5e3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="13.5" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="380.0" y="102.0">Uso e</tspan><tspan x="380.0" y="118.0">compartilhamento</tspan></text><text font-size="11.5" font-weight="400" fill="#504e4b" text-anchor="middle"><tspan x="380.0" y="138.0">Acesso e</tspan><tspan x="380.0" y="152.0">operadores</tspan></text><rect x="468.0" y="76" width="120.0" height="92" rx="10" fill="#fff5e3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="13.5" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="528.0" y="110.0">Retenção</tspan></text><text font-size="11.5" font-weight="400" fill="#504e4b" text-anchor="middle"><tspan x="528.0" y="130.0">Prazo e base</tspan><tspan x="528.0" y="144.0">legal</tspan></text><rect x="616.0" y="76" width="120.0" height="92" rx="10" fill="#ffe2d3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="13.5" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="676.0" y="110.0">Descarte</tspan></text><text font-size="11.5" font-weight="400" fill="#504e4b" text-anchor="middle"><tspan x="676.0" y="130.0">Exclusão</tspan><tspan x="676.0" y="144.0">comprovada</tspan></text><path d="M146.0 122.0L168.0 122.0" stroke="#504e4b" stroke-width="1.5" fill="none" marker-end="url(#ah)"/><path d="M294.0 122.0L316.0 122.0" stroke="#504e4b" stroke-width="1.5" fill="none" marker-end="url(#ah)"/><path d="M442.0 122.0L464.0 122.0" stroke="#504e4b" stroke-width="1.5" fill="none" marker-end="url(#ah)"/><path d="M590.0 122.0L612.0 122.0" stroke="#504e4b" stroke-width="1.5" fill="none" marker-end="url(#ah)"/></svg><figcaption>Ciclo de vida do dado pessoal. Diagrama autoral.</figcaption></figure>
+<h2 id="controles"><span class="n">02</span>Controles técnicos</h2>
+<div class="tbl"><table><thead><tr><th>Controle</th><th>Evidência esperada</th></tr></thead><tbody><tr><td>Inventário de sistemas com dados pessoais</td><td>Lista com dono, categorias de dados, local, operadores</td></tr><tr><td>Controle de acesso por função e revisões periódicas</td><td>Relatórios de revisão de acesso</td></tr><tr><td>MFA e gestão de privilégios</td><td>Política de Acesso Condicional, PIM</td></tr><tr><td>Criptografia em repouso e em trânsito</td><td>Configuração de storage, TLS</td></tr><tr><td>Logs de acesso a dados sensíveis</td><td>Logs centralizados com retenção</td></tr><tr><td>Backup com retenção compatível</td><td>Política de backup x política de retenção</td></tr><tr><td>Mascaramento em homologação</td><td>Bases de teste sem dados reais</td></tr><tr><td>DLP e rótulos de sensibilidade</td><td>Políticas aplicadas e alertas</td></tr></tbody></table></div>
+<h2 id="titulares"><span class="n">03</span>Direitos dos titulares e retenção</h2>
+<ol class="steps"><li><b>Fluxo de atendimento</b>O DPO recebe o pedido; a TI tem roteiro para localizar dados de uma pessoa em cada sistema do inventário.</li><li><b>Prazos</b>Combine prazo interno curto (ex.: 5 dias úteis) para a TI levantar os dados.</li><li><b>Exclusão</b>Procedimento por sistema; registre o que foi excluído e o que ficou por obrigação legal.</li><li><b>Retenção</b>Tabela de temporalidade aprovada com jurídico; rotinas automáticas de expurgo.</li><li><b>Backups</b>Documente que dados excluídos saem dos backups ao fim do ciclo de retenção, sem restauração seletiva.</li></ol>
+<h2 id="incidente"><span class="n">04</span>Incidente com dados pessoais</h2>
+<ul><li>Integre ao processo de incidentes de segurança: classificação, contenção, evidências.</li><li>Avalie com o DPO se há risco ou dano relevante aos titulares.</li><li>A Resolução CD/ANPD nº 15/2024 prevê comunicação à ANPD e aos titulares em até 3 dias úteis do conhecimento, com as informações exigidas; confirme o texto vigente com o jurídico.</li><li>Mantenha registro de todos os incidentes, mesmo os não comunicados.</li></ul><div class="call ok"><b class="t">Fornecedores</b><p>Contrato com operadores precisa de cláusulas de segurança, aviso de incidente em prazo curto, subcontratação e devolução ou eliminação ao fim. Veja o guia de fornecedores e contratos.</p></div>
+<h2 id="checklist"><span class="n">05</span>Checklist</h2>
+<div class="ck-bar"><span id="ck-count">0 concluídos</span><button type="button" id="ck-reset">Limpar marcações</button></div><h3>Inventário</h3><ul class="checklist"><li><label><input type="checkbox" data-k="c1"><span>Sistemas com dados pessoais mapeados</span></label></li><li><label><input type="checkbox" data-k="c2"><span>Operadores listados</span></label></li><li><label><input type="checkbox" data-k="c3"><span>Donos definidos</span></label></li></ul><h3>Controles</h3><ul class="checklist"><li><label><input type="checkbox" data-k="c4"><span>Revisão de acesso periódica</span></label></li><li><label><input type="checkbox" data-k="c5"><span>Criptografia e logs</span></label></li><li><label><input type="checkbox" data-k="c6"><span>Bases de teste mascaradas</span></label></li><li><label><input type="checkbox" data-k="c7"><span>Tabela de retenção automatizada</span></label></li></ul><h3>Resposta</h3><ul class="checklist"><li><label><input type="checkbox" data-k="c8"><span>Roteiro de atendimento a titulares</span></label></li><li><label><input type="checkbox" data-k="c9"><span>Processo de incidente com o DPO</span></label></li><li><label><input type="checkbox" data-k="c10"><span>Registro de incidentes</span></label></li></ul>
+<h2 id="fontes"><span class="n">06</span>Fontes para aprofundar</h2>
+<ul><li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener">Lei nº 13.709/2018 (LGPD)</a></li><li><a href="https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis" target="_blank" rel="noopener">ANPD: comunicação de incidente de segurança</a></li><li><a href="https://www.gov.br/anpd/pt-br/documentos-e-publicacoes" target="_blank" rel="noopener">ANPD: guia orientativo de segurança da informação para agentes de pequeno porte</a></li></ul>
+
+<div class="call ok"><b class="t">Quer um guia sobre outro tema?</b><p>Faça um <a href="../pedidos/">pedido de guia</a>: os temas mais pedidos viram novos guias.</p></div><div class="call"><p>© 2026 André Ferreira · Guia sob licença <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Material independente, escrito com palavras próprias a partir de documentação pública e experiência de campo. Marcas citadas pertencem aos seus donos. Fornecido sem garantia; valide em laboratório antes de aplicar em produção. Diagramas autorais. Consultado em novembro de 2026.</p></div>
+</article>
+
+<aside class="gtoc" aria-label="Nesta página"><span class="label">Nesta página</span><ol>
+<li><a href="#antes">00 · Antes de começar</a></li><li><a href="#ciclo">01 · Ciclo de vida do dado pessoal</a></li><li><a href="#controles">02 · Controles técnicos</a></li><li><a href="#titulares">03 · Direitos dos titulares e retenção</a></li><li><a href="#incidente">04 · Incidente com dados pessoais</a></li><li><a href="#checklist">05 · Checklist</a></li><li><a href="#fontes">06 · Fontes</a></li>
+</ol></aside>
+</div>
+<script>
+(function(){
+  var KEY='lgpd-operacao-ti-checklist', st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var boxes=document.querySelectorAll('.checklist input');
+  function upd(){var n=0;boxes.forEach(function(b){if(b.checked)n++});var c=document.getElementById('ck-count');if(c)c.textContent=n+' de '+boxes.length+' concluídos';}
+  boxes.forEach(function(b){b.checked=!!st[b.dataset.k];b.addEventListener('change',function(){st[b.dataset.k]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}upd();});});
+  var r=document.getElementById('ck-reset');if(r)r.addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});st={};try{localStorage.removeItem(KEY)}catch(e){}upd();});
+  upd();
+  var links=document.querySelectorAll('.gtoc a'), secs=[].map.call(links,function(a){return document.querySelector(a.getAttribute('href'))});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'0px 0px -70% 0px'});secs.forEach(function(s){s&&io.observe(s)});}
+})();
+</script>
+</main>
+<footer class="in foot">
+  <a class="logo" href="../../" aria-label="Início">A<span>/</span>F</a>
+  <nav aria-label="Rodapé"><a href="../../">Início</a><a href="../../artigos/">Artigos</a><a href="../">Guias</a><a href="../../#contato">Contato</a><a href="https://www.linkedin.com/in/andreferreira-infrati/" target="_blank" rel="noopener">LinkedIn</a></nav>
+  <small>© 2026 André Ferreira · Guias sob licença CC BY-NC 4.0</small>
+</footer>
+</div>
+<script data-goatcounter="https://andreferreira.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

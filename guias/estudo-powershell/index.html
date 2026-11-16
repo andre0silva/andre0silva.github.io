@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PowerShell para administradores · Trilha de estudo · Guias · André Ferreira</title>
+<meta name="description" content="Trilha de estudo gratuita em português de PowerShell para administradores: cmdlets, pipeline de objetos, filtros, scripts, funções, módulos ActiveDirectory e Microsoft Graph, erros, laboratório e autoavaliação.">
+<meta property="og:title" content="PowerShell para administradores · Trilha de estudo · Guias · André Ferreira">
+<meta property="og:description" content="Trilha de estudo gratuita em português de PowerShell para administradores: cmdlets, pipeline de objetos, filtros, scripts, funções, módulos ActiveDirectory e Microsoft Graph, erros, laboratório e autoavaliação.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://andre0silva.github.io/guias/estudo-powershell/">
+<meta property="og:image" content="https://andre0silva.github.io/assets/andre.jpg">
+<link rel="canonical" href="https://andre0silva.github.io/guias/estudo-powershell/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232d2a27'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='14' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EAF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css?v=20261030d">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</svg>
+<div class="frame">
+<header class="in top">
+  <a class="logo" href="../../" aria-label="André Ferreira, início">A<span>/</span>F</a>
+  <nav aria-label="Seções"><a href="../../#projetos">Projetos</a><a href="../../artigos/">Artigos</a><a href="../" aria-current="page">Guias</a><a href="../../#contato">Contato</a></nav>
+</header>
+<main class="in">
+<style>
+.guide-wrap{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:48px;padding-bottom:clamp(48px,7vw,80px)}
+.gtoc{position:sticky;top:20px;align-self:start;font-size:.88rem;border-left:2px solid var(--line);padding-left:16px}
+.gtoc ol{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.gtoc a{color:var(--muted);text-decoration:none}
+.gtoc a:hover,.gtoc a.on{color:var(--accent)}
+.gbody{min-width:0;max-width:78ch}
+.gbody h2{font-size:clamp(1.45rem,2.8vw,1.85rem);font-weight:800;margin:56px 0 14px;display:flex;gap:12px;align-items:baseline}
+.gbody h2 .n{font-family:var(--mono);font-size:.8rem;color:var(--mark);font-weight:500;letter-spacing:.06em}
+.gbody h3{font-size:1.12rem;font-weight:700;margin:28px 0 10px}
+.gbody p{margin:0 0 14px}
+.gbody ul,.gbody ol{margin:0 0 16px;padding-left:22px}
+.gbody li{margin-bottom:7px}
+.gbody li::marker{color:var(--mark)}
+.mpath{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;font-family:var(--mono);font-size:.82rem;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 8px;vertical-align:1px}
+.mpath b{font-weight:500}
+.mpath i{font-style:normal;color:var(--mark)}
+code{font-family:var(--mono);font-size:.86em;background:var(--panel);border-radius:4px;padding:1px 5px}
+.call{border-left:3px solid var(--accent);background:var(--mark-soft);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0}
+.call.warn{border-color:var(--mark);background:#fff0e6}
+.call.ok{border-color:var(--sage);background:var(--accent-soft)}
+.call b.t{display:block;margin-bottom:4px}
+.call p:last-child,.call ul:last-child{margin-bottom:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0 22px}
+.tbl table{border-collapse:collapse;width:100%;font-size:.93rem}
+.tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--panel)}
+.tbl tr:last-child td{border-bottom:0}
+.steps{list-style:none;padding:0!important;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding-left:46px;margin-bottom:18px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:.9rem}
+.steps>li>b:first-child{display:block}
+.led{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:-1px;box-shadow:0 0 0 2px rgba(0,0,0,.06)}
+.diagram{background:var(--panel);border-radius:12px;padding:18px;margin:16px 0 22px}
+.diagram svg{display:block;width:100%;height:auto}
+.intro-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.checklist{list-style:none;padding:0!important;display:grid;gap:6px}
+.checklist li{margin:0}
+.checklist label{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border-radius:8px;padding:9px 12px;cursor:pointer}
+.checklist input{margin-top:5px;accent-color:var(--mark)}
+.checklist input:checked+span{color:var(--muted);text-decoration:line-through}
+.ck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 14px;font-size:.92rem;color:var(--muted)}
+.ck-bar button{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 10px;cursor:pointer}
+@media (max-width:900px){.guide-wrap{grid-template-columns:minmax(0,1fr)}.gtoc{display:none}}
+@media print{.gtoc,.ck-bar button{display:none}.guide-wrap{grid-template-columns:1fr}.gbody h2{break-after:avoid}.tbl,.call{break-inside:avoid}}
+
+
+.diagram{background:#fff;border:1px solid var(--line)}
+.diagram figcaption{font-size:.82rem;color:var(--muted);margin-top:8px}
+.qa{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;background:var(--card)}
+.qa summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;display:flex;gap:10px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"+";font-family:var(--mono);color:var(--mark);width:12px;flex:none}
+.qa[open] summary::before{content:"\2212"}
+.qa div{padding:0 14px 12px 36px}
+.qa div p:last-child{margin-bottom:0}
+pre.cli{font-family:var(--mono);font-size:.82rem;line-height:1.55;background:var(--ink);color:var(--on-ink);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px}
+pre.cli .c{color:#cfe8d4}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 20px}
+.kv div{background:var(--panel);border-radius:10px;padding:12px 14px}
+.kv b{display:block;font-family:var(--display);font-stretch:112%;font-size:1.25rem}
+.kv span{font-size:.84rem;color:var(--muted)}
+
+</style>
+
+<div class="ph" style="padding-bottom:12px">
+<p class="crumb"><a href="../../">Início</a> / <a href="../">Guias</a> / <a href="../#estudos">Estudos</a> / PowerShell</p>
+<span class="chip">Estudos</span> <span class="chip m">Nível N2</span>
+<h1 style="margin-top:12px">PowerShell para administradores de infraestrutura</h1>
+<p class="sub">Do primeiro cmdlet à automação: objetos e pipeline, filtros, scripts, funções, módulos para AD, Entra ID (Microsoft Graph) e Exchange, tratamento de erros e boas práticas.</p>
+<div class="intro-meta"><span class="chip m">PowerShell</span><span class="chip m">Automação</span><span class="chip m">Active Directory</span><span class="chip m">Microsoft Graph</span><span class="chip m">Trilha de estudo</span></div>
+<span class="bar"></span>
+</div>
+
+<div class="guide-wrap">
+<article class="gbody">
+
+<div class="kv"><div><b>N2</b><span>nível</span></div><div><b>~40 h</b><span>carga total</span></div><div><b>6 semanas</b><span>plano sugerido</span></div><div><b>PS 7</b><span>versão recomendada</span></div></div>
+<h2 id="comecar"><span class="n">00</span>Como usar esta trilha</h2>
+<p>Instale o PowerShell 7 e o VS Code com a extensão PowerShell. Pratique num laboratório (um DC de teste e um tenant de desenvolvedor), nunca direto em produção. A diferença do PowerShell para outros shells é que ele passa <b>objetos</b> pelo pipeline, não texto.</p>
+<h2 id="pipeline"><span class="n">01</span>Objetos e pipeline</h2>
+<figure class="diagram"><svg viewBox="0 0 760 196" role="img" aria-label="Cada etapa recebe objetos, não texto" font-family="'Source Sans 3',system-ui,sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#504e4b"/></marker></defs><text font-size="16" font-weight="700" fill="#2d2a27" text-anchor="start"><tspan x="24" y="30.0">Cada etapa recebe objetos, não texto</tspan></text><text font-size="12.5" font-weight="400" fill="#504e4b" text-anchor="start"><tspan x="24" y="52.0">Filtre cedo, formate só no final</tspan></text><rect x="24.0" y="76" width="157.0" height="92" rx="10" fill="#fff5e3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="13.5" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="102.5" y="117.0">Obter</tspan></text><text font-size="11.5" font-weight="400" fill="#504e4b" text-anchor="middle"><tspan x="102.5" y="137.0">Get-ADUser, Get-Service</tspan></text><rect x="209.0" y="76" width="157.0" height="92" rx="10" fill="#fff5e3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="13.5" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="287.5" y="117.0">Filtrar</tspan></text><text font-size="11.5" font-weight="400" fill="#504e4b" text-anchor="middle"><tspan x="287.5" y="137.0">Where-Object</tspan></text><rect x="394.0" y="76" width="157.0" height="92" rx="10" fill="#fff5e3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="13.5" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="472.5" y="117.0">Escolher</tspan></text><text font-size="11.5" font-weight="400" fill="#504e4b" text-anchor="middle"><tspan x="472.5" y="137.0">Select-Object</tspan></text><rect x="579.0" y="76" width="157.0" height="92" rx="10" fill="#ffe2d3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="13.5" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="657.5" y="117.0">Agir ou exportar</tspan></text><text font-size="11.5" font-weight="400" fill="#504e4b" text-anchor="middle"><tspan x="657.5" y="137.0">Set-*, Export-Csv</tspan></text><path d="M183.0 122.0L205.0 122.0" stroke="#504e4b" stroke-width="1.5" fill="none" marker-end="url(#ah)"/><path d="M368.0 122.0L390.0 122.0" stroke="#504e4b" stroke-width="1.5" fill="none" marker-end="url(#ah)"/><path d="M553.0 122.0L575.0 122.0" stroke="#504e4b" stroke-width="1.5" fill="none" marker-end="url(#ah)"/></svg><figcaption>Pipeline do PowerShell. Diagrama autoral.</figcaption></figure><pre class="cli">Get-Command *-ADUser          # descobrir cmdlets
+Get-Help Get-ADUser -Examples  # exemplos de uso
+Get-Service | Get-Member       # propriedades e métodos do objeto
+
+<span class="c"># Serviços automáticos que estão parados</span>
+Get-Service | Where-Object { $_.StartType -eq &quot;Automatic&quot; -and $_.Status -ne &quot;Running&quot; } |
+  Select-Object Name, DisplayName, Status</pre>
+<h2 id="scripts"><span class="n">02</span>Scripts e funções</h2>
+<pre class="cli">function Get-UsuarioInativo {
+    [CmdletBinding()]
+    param([int]$Dias = 90, [string]$OU)
+    $limite = (Get-Date).AddDays(-$Dias)
+    Get-ADUser -SearchBase $OU -Filter { Enabled -eq $true -and LastLogonDate -lt $limite } `
+      -Properties LastLogonDate, Department |
+      Select-Object SamAccountName, Department, LastLogonDate
+}
+
+Get-UsuarioInativo -Dias 120 -OU &quot;OU=Usuarios,DC=corp,DC=local&quot; |
+  Export-Csv .\inativos.csv -NoTypeInformation -Encoding UTF8</pre><ul><li>Use <code>[CmdletBinding()]</code> e <code>param()</code>: ganha <code>-Verbose</code> e <code>-WhatIf</code>.</li><li>Prefira <code>-Filter</code> do próprio cmdlet a <code>Where-Object</code> quando consultar AD: o filtro roda no servidor.</li><li>Para ações destrutivas, suporte <code>-WhatIf</code> (<code>SupportsShouldProcess</code>) e teste sempre com ele primeiro.</li></ul>
+<h2 id="modulos"><span class="n">03</span>Módulos essenciais</h2>
+<div class="tbl"><table><thead><tr><th>Módulo</th><th>Uso</th></tr></thead><tbody><tr><td>ActiveDirectory</td><td>Usuários, grupos, computadores e GPO no AD</td></tr><tr><td>Microsoft.Graph</td><td>Entra ID, Intune, Microsoft 365 (substitui AzureAD e MSOnline, aposentados)</td></tr><tr><td>ExchangeOnlineManagement</td><td>Caixas, permissões e transporte no Exchange Online</td></tr><tr><td>Az</td><td>Recursos do Azure</td></tr><tr><td>Pester</td><td>Testes automatizados dos seus scripts</td></tr></tbody></table></div><pre class="cli">Install-Module Microsoft.Graph -Scope CurrentUser
+Connect-MgGraph -Scopes &quot;User.Read.All&quot;,&quot;Group.Read.All&quot;
+Get-MgUser -Filter &quot;accountEnabled eq false&quot; -All -Property DisplayName,UserPrincipalName |
+  Select-Object DisplayName, UserPrincipalName</pre>
+<h2 id="erros"><span class="n">04</span>Erros e boas práticas</h2>
+<ul><li><code>try { ... } catch { Write-Error $_ }</code> com <code>-ErrorAction Stop</code> nos cmdlets que importam.</li><li>Nunca grave senhas no script: use SecretManagement, managed identity ou certificado para apps.</li><li>Log de execução com <code>Start-Transcript</code> em automações agendadas.</li><li>Versione scripts no Git e revise antes de rodar em produção.</li><li>Assine scripts e use política de execução adequada no ambiente corporativo.</li></ul>
+<h2 id="lab"><span class="n">05</span>Laboratório guiado</h2>
+<ol class="steps"><li><b>Inventário</b>Relatório de servidores do AD com sistema operacional e último logon, exportado para CSV.</li><li><b>Higiene</b>Lista de usuários inativos há 90 dias com <code>-WhatIf</code> para desabilitar.</li><li><b>Graph</b>Usuários do Entra sem MFA registrada (relatório de métodos de autenticação).</li><li><b>Serviços</b>Script que verifica serviços críticos em vários servidores com <code>Invoke-Command</code> e envia resumo.</li><li><b>Agendamento</b>Tarefa agendada com conta de serviço gerenciada (gMSA) e transcript.</li></ol>
+<h2 id="plano"><span class="n">06</span>Plano de 6 semanas</h2>
+<div class="tbl"><table><thead><tr><th>Semana</th><th>Tema</th></tr></thead><tbody><tr><td>1</td><td>Cmdlets, ajuda, Get-Member e pipeline</td></tr><tr><td>2</td><td>Filtros, seleção, ordenação, exportação</td></tr><tr><td>3</td><td>Variáveis, laços, condições e scripts</td></tr><tr><td>4</td><td>Funções, parâmetros, WhatIf e erros</td></tr><tr><td>5</td><td>Módulos AD e Microsoft Graph</td></tr><tr><td>6</td><td>Remoting, agendamento, Git e laboratório final</td></tr></tbody></table></div>
+<h2 id="autoavaliacao"><span class="n">07</span>Autoavaliação</h2>
+<p>Questões autorais. Clique na alternativa para ver a resposta.</p><p class="qscore" id="qscore"></p><div class="quiz"><p class="qq"><b>1.</b> O que o pipeline do PowerShell passa entre os comandos?</p><ol class="opts" type="A"><li><button type="button">Texto puro</button></li><li><button type="button" data-ok="1">Objetos</button></li><li><button type="button">Arquivos temporários</button></li><li><button type="button">Bytes</button></li></ol><p class="exp" hidden>Por isso dá para filtrar por propriedade sem tratar texto.</p></div><div class="quiz"><p class="qq"><b>2.</b> Qual cmdlet mostra as propriedades e métodos de um objeto?</p><ol class="opts" type="A"><li><button type="button">Get-Help</button></li><li><button type="button" data-ok="1">Get-Member</button></li><li><button type="button">Get-Command</button></li><li><button type="button">Select-Object</button></li></ol><p class="exp" hidden>Get-Member descreve o objeto.</p></div><div class="quiz"><p class="qq"><b>3.</b> Ao consultar milhares de usuários do AD, o que é mais eficiente?</p><ol class="opts" type="A"><li><button type="button">Get-ADUser -Filter *  | Where-Object</button></li><li><button type="button" data-ok="1">Get-ADUser com -Filter específico</button></li><li><button type="button">Exportar tudo e filtrar no Excel</button></li><li><button type="button">Usar Format-Table</button></li></ol><p class="exp" hidden>O -Filter é avaliado no controlador de domínio.</p></div><div class="quiz"><p class="qq"><b>4.</b> Qual módulo substitui os módulos AzureAD e MSOnline?</p><ol class="opts" type="A"><li><button type="button">Az</button></li><li><button type="button" data-ok="1">Microsoft.Graph</button></li><li><button type="button">ActiveDirectory</button></li><li><button type="button">Pester</button></li></ol><p class="exp" hidden>Os antigos foram aposentados; o Graph é o caminho.</p></div><div class="quiz"><p class="qq"><b>5.</b> Como testar um script destrutivo antes de executar de verdade?</p><ol class="opts" type="A"><li><button type="button">-Verbose</button></li><li><button type="button" data-ok="1">-WhatIf</button></li><li><button type="button">-Force</button></li><li><button type="button">-Confirm:$false</button></li></ol><p class="exp" hidden>-WhatIf mostra o que seria feito sem fazer.</p></div>
+<h2 id="checklist"><span class="n">08</span>Checklist</h2>
+<div class="ck-bar"><span id="ck-count">0 concluídos</span><button type="button" id="ck-reset">Limpar marcações</button></div><h3>Fundamentos</h3><ul class="checklist"><li><label><input type="checkbox" data-k="c1"><span>Pipeline de objetos entendido</span></label></li><li><label><input type="checkbox" data-k="c2"><span>Get-Help e Get-Member no dia a dia</span></label></li><li><label><input type="checkbox" data-k="c3"><span>Filtros e exportação</span></label></li></ul><h3>Automação</h3><ul class="checklist"><li><label><input type="checkbox" data-k="c4"><span>Função com parâmetros e WhatIf</span></label></li><li><label><input type="checkbox" data-k="c5"><span>Tratamento de erros</span></label></li><li><label><input type="checkbox" data-k="c6"><span>Sem senhas no código</span></label></li></ul><h3>Prática</h3><ul class="checklist"><li><label><input type="checkbox" data-k="c7"><span>Cinco laboratórios feitos</span></label></li><li><label><input type="checkbox" data-k="c8"><span>Scripts versionados no Git</span></label></li></ul>
+<h2 id="fontes"><span class="n">09</span>Fontes para aprofundar</h2>
+<ul><li><a href="https://learn.microsoft.com/pt-br/powershell/" target="_blank" rel="noopener">Documentação do PowerShell (Microsoft Learn)</a></li><li><a href="https://learn.microsoft.com/pt-br/powershell/microsoftgraph/overview" target="_blank" rel="noopener">Microsoft Graph PowerShell SDK</a></li><li><a href="https://learn.microsoft.com/en-us/powershell/module/activedirectory/" target="_blank" rel="noopener">Módulo ActiveDirectory</a></li><li><a href="https://pester.dev/" target="_blank" rel="noopener">Pester</a></li></ul>
+<style>
+.quiz{background:var(--panel);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+.quiz .qq{margin:0 0 10px}
+.quiz .opts{margin:0;padding-left:22px;display:grid;gap:6px}
+.quiz .opts button{font:inherit;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer;color:var(--fg)}
+.quiz .opts button:hover{border-color:var(--accent)}
+.quiz .opts button.ok{border-color:var(--sage);background:var(--accent-soft)}
+.quiz .opts button.no{border-color:var(--mark);background:#fff0e6}
+.quiz .exp{margin:10px 0 0;font-size:.93rem}
+.qscore{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){var qs=document.querySelectorAll('.quiz'),hit=0,done=0,sc=document.getElementById('qscore');
+function upd(){if(sc)sc.textContent=done?('Acertos: '+hit+' de '+done+' respondidas ('+qs.length+' no total)'):('0 de '+qs.length+' respondidas');}
+qs.forEach(function(q){var bs=q.querySelectorAll('button');bs.forEach(function(b){b.addEventListener('click',function(){if(q.dataset.d)return;q.dataset.d=1;done++;if(b.dataset.ok){hit++;b.classList.add('ok');}else{b.classList.add('no');bs.forEach(function(x){if(x.dataset.ok)x.classList.add('ok')});}q.querySelector('.exp').hidden=false;upd();});});});upd();});
+</script>
+<div class="call ok"><b class="t">Quer um guia sobre outro tema?</b><p>Faça um <a href="../pedidos/">pedido de guia</a>: os temas mais pedidos viram novos guias.</p></div><div class="call"><p>© 2026 André Ferreira · Guia sob licença <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Material independente, escrito com palavras próprias a partir de documentação pública e experiência de campo. Marcas citadas pertencem aos seus donos. Fornecido sem garantia; valide em laboratório antes de aplicar em produção. Diagramas autorais. Consultado em novembro de 2026.</p></div>
+</article>
+
+<aside class="gtoc" aria-label="Nesta página"><span class="label">Nesta página</span><ol>
+<li><a href="#comecar">00 · Como usar esta trilha</a></li><li><a href="#pipeline">01 · Objetos e pipeline</a></li><li><a href="#scripts">02 · Scripts e funções</a></li><li><a href="#modulos">03 · Módulos essenciais</a></li><li><a href="#erros">04 · Erros e boas práticas</a></li><li><a href="#lab">05 · Laboratório guiado</a></li><li><a href="#plano">06 · Plano de 6 semanas</a></li><li><a href="#autoavaliacao">07 · Autoavaliação</a></li><li><a href="#checklist">08 · Checklist</a></li><li><a href="#fontes">09 · Fontes</a></li>
+</ol></aside>
+</div>
+<script>
+(function(){
+  var KEY='estudo-powershell-checklist', st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var boxes=document.querySelectorAll('.checklist input');
+  function upd(){var n=0;boxes.forEach(function(b){if(b.checked)n++});var c=document.getElementById('ck-count');if(c)c.textContent=n+' de '+boxes.length+' concluídos';}
+  boxes.forEach(function(b){b.checked=!!st[b.dataset.k];b.addEventListener('change',function(){st[b.dataset.k]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}upd();});});
+  var r=document.getElementById('ck-reset');if(r)r.addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});st={};try{localStorage.removeItem(KEY)}catch(e){}upd();});
+  upd();
+  var links=document.querySelectorAll('.gtoc a'), secs=[].map.call(links,function(a){return document.querySelector(a.getAttribute('href'))});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'0px 0px -70% 0px'});secs.forEach(function(s){s&&io.observe(s)});}
+})();
+</script>
+</main>
+<footer class="in foot">
+  <a class="logo" href="../../" aria-label="Início">A<span>/</span>F</a>
+  <nav aria-label="Rodapé"><a href="../../">Início</a><a href="../../artigos/">Artigos</a><a href="../">Guias</a><a href="../../#contato">Contato</a><a href="https://www.linkedin.com/in/andreferreira-infrati/" target="_blank" rel="noopener">LinkedIn</a></nav>
+  <small>© 2026 André Ferreira · Guias sob licença CC BY-NC 4.0</small>
+</footer>
+</div>
+<script data-goatcounter="https://andreferreira.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

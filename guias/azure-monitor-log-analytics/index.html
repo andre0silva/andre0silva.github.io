@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Azure Monitor e Log Analytics · Guias · André Ferreira</title>
+<meta name="description" content="Guia em português de Azure Monitor: desenho de workspaces Log Analytics, Azure Monitor Agent e DCR, configurações de diagnóstico, KQL, alertas, workbooks, retenção e custos.">
+<meta property="og:title" content="Azure Monitor e Log Analytics · Guias · André Ferreira">
+<meta property="og:description" content="Guia em português de Azure Monitor: desenho de workspaces Log Analytics, Azure Monitor Agent e DCR, configurações de diagnóstico, KQL, alertas, workbooks, retenção e custos.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://andre0silva.github.io/guias/azure-monitor-log-analytics/">
+<meta property="og:image" content="https://andre0silva.github.io/assets/andre.jpg">
+<link rel="canonical" href="https://andre0silva.github.io/guias/azure-monitor-log-analytics/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232d2a27'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='14' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EAF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css?v=20261030d">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</svg>
+<div class="frame">
+<header class="in top">
+  <a class="logo" href="../../" aria-label="André Ferreira, início">A<span>/</span>F</a>
+  <nav aria-label="Seções"><a href="../../#projetos">Projetos</a><a href="../../artigos/">Artigos</a><a href="../" aria-current="page">Guias</a><a href="../../#contato">Contato</a></nav>
+</header>
+<main class="in">
+<style>
+.guide-wrap{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:48px;padding-bottom:clamp(48px,7vw,80px)}
+.gtoc{position:sticky;top:20px;align-self:start;font-size:.88rem;border-left:2px solid var(--line);padding-left:16px}
+.gtoc ol{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.gtoc a{color:var(--muted);text-decoration:none}
+.gtoc a:hover,.gtoc a.on{color:var(--accent)}
+.gbody{min-width:0;max-width:78ch}
+.gbody h2{font-size:clamp(1.45rem,2.8vw,1.85rem);font-weight:800;margin:56px 0 14px;display:flex;gap:12px;align-items:baseline}
+.gbody h2 .n{font-family:var(--mono);font-size:.8rem;color:var(--mark);font-weight:500;letter-spacing:.06em}
+.gbody h3{font-size:1.12rem;font-weight:700;margin:28px 0 10px}
+.gbody p{margin:0 0 14px}
+.gbody ul,.gbody ol{margin:0 0 16px;padding-left:22px}
+.gbody li{margin-bottom:7px}
+.gbody li::marker{color:var(--mark)}
+.mpath{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;font-family:var(--mono);font-size:.82rem;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 8px;vertical-align:1px}
+.mpath b{font-weight:500}
+.mpath i{font-style:normal;color:var(--mark)}
+code{font-family:var(--mono);font-size:.86em;background:var(--panel);border-radius:4px;padding:1px 5px}
+.call{border-left:3px solid var(--accent);background:var(--mark-soft);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0}
+.call.warn{border-color:var(--mark);background:#fff0e6}
+.call.ok{border-color:var(--sage);background:var(--accent-soft)}
+.call b.t{display:block;margin-bottom:4px}
+.call p:last-child,.call ul:last-child{margin-bottom:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0 22px}
+.tbl table{border-collapse:collapse;width:100%;font-size:.93rem}
+.tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--panel)}
+.tbl tr:last-child td{border-bottom:0}
+.steps{list-style:none;padding:0!important;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding-left:46px;margin-bottom:18px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:.9rem}
+.steps>li>b:first-child{display:block}
+.led{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:-1px;box-shadow:0 0 0 2px rgba(0,0,0,.06)}
+.diagram{background:var(--panel);border-radius:12px;padding:18px;margin:16px 0 22px}
+.diagram svg{display:block;width:100%;height:auto}
+.intro-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.checklist{list-style:none;padding:0!important;display:grid;gap:6px}
+.checklist li{margin:0}
+.checklist label{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border-radius:8px;padding:9px 12px;cursor:pointer}
+.checklist input{margin-top:5px;accent-color:var(--mark)}
+.checklist input:checked+span{color:var(--muted);text-decoration:line-through}
+.ck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 14px;font-size:.92rem;color:var(--muted)}
+.ck-bar button{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 10px;cursor:pointer}
+@media (max-width:900px){.guide-wrap{grid-template-columns:minmax(0,1fr)}.gtoc{display:none}}
+@media print{.gtoc,.ck-bar button{display:none}.guide-wrap{grid-template-columns:1fr}.gbody h2{break-after:avoid}.tbl,.call{break-inside:avoid}}
+
+
+.diagram{background:#fff;border:1px solid var(--line)}
+.diagram figcaption{font-size:.82rem;color:var(--muted);margin-top:8px}
+.qa{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;background:var(--card)}
+.qa summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;display:flex;gap:10px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"+";font-family:var(--mono);color:var(--mark);width:12px;flex:none}
+.qa[open] summary::before{content:"\2212"}
+.qa div{padding:0 14px 12px 36px}
+.qa div p:last-child{margin-bottom:0}
+pre.cli{font-family:var(--mono);font-size:.82rem;line-height:1.55;background:var(--ink);color:var(--on-ink);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px}
+pre.cli .c{color:#cfe8d4}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 20px}
+.kv div{background:var(--panel);border-radius:10px;padding:12px 14px}
+.kv b{display:block;font-family:var(--display);font-stretch:112%;font-size:1.25rem}
+.kv span{font-size:.84rem;color:var(--muted)}
+
+</style>
+
+<div class="ph" style="padding-bottom:12px">
+<p class="crumb"><a href="../../">Início</a> / <a href="../">Guias</a> / <a href="../#observabilidade">Observabilidade</a> / Azure Monitor</p>
+<span class="chip">Observabilidade</span> <span class="chip m">Nível N3</span>
+<h1 style="margin-top:12px">Azure Monitor e Log Analytics na prática</h1>
+<p class="sub">Workspace, agente e regras de coleta (DCR), métricas e logs, consultas KQL, alertas com grupos de ação, workbooks e controle de custo de ingestão.</p>
+<div class="intro-meta"><span class="chip m">Azure Monitor</span><span class="chip m">Log Analytics</span><span class="chip m">KQL</span><span class="chip m">AMA</span><span class="chip m">Alertas</span></div>
+<span class="bar"></span>
+</div>
+
+<div class="guide-wrap">
+<article class="gbody">
+
+<div class="kv"><div><b>N3</b><span>nível</span></div><div><b>1 workspace</b><span>por região/ambiente</span></div><div><b>AMA + DCR</b><span>coleta de VMs</span></div><div><b>Commitment</b><span>acima de 100 GB/dia</span></div></div>
+<h2 id="antes"><span class="n">00</span>Antes de começar</h2>
+<div class="tbl"><table><thead><tr><th>Decisão</th><th>Recomendação</th></tr></thead><tbody><tr><td>Quantos workspaces</td><td>O mínimo possível: um central por região ou separar só por exigência de soberania, cobrança ou acesso</td></tr><tr><td>Agente</td><td>Azure Monitor Agent (AMA); o agente legado (MMA) foi descontinuado</td></tr><tr><td>Servidores fora do Azure</td><td>Azure Arc para usar AMA, políticas e Defender também on-premises</td></tr><tr><td>Acesso</td><td>RBAC no contexto do recurso: cada equipe vê os logs dos seus recursos</td></tr></tbody></table></div>
+<h2 id="arquitetura"><span class="n">01</span>Arquitetura de coleta</h2>
+<figure class="diagram"><svg viewBox="0 0 760 196" role="img" aria-label="Das fontes ao alerta" font-family="'Source Sans 3',system-ui,sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#504e4b"/></marker></defs><text font-size="16" font-weight="700" fill="#2d2a27" text-anchor="start"><tspan x="24" y="30.0">Das fontes ao alerta</tspan></text><text font-size="12.5" font-weight="400" fill="#504e4b" text-anchor="start"><tspan x="24" y="52.0">Métricas são rápidas e baratas; logs são flexíveis e custam por GB</tspan></text><rect x="24.0" y="76" width="120.0" height="92" rx="10" fill="#fff5e3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="13.5" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="84.0" y="110.0">Recursos Azure</tspan></text><text font-size="11.5" font-weight="400" fill="#504e4b" text-anchor="middle"><tspan x="84.0" y="130.0">Configurações de</tspan><tspan x="84.0" y="144.0">diagnóstico</tspan></text><rect x="172.0" y="76" width="120.0" height="92" rx="10" fill="#fff5e3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="13.5" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="232.0" y="117.0">VMs e Arc</tspan></text><text font-size="11.5" font-weight="400" fill="#504e4b" text-anchor="middle"><tspan x="232.0" y="137.0">AMA + DCR</tspan></text><rect x="320.0" y="76" width="120.0" height="92" rx="10" fill="#fff5e3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="13.5" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="380.0" y="117.0">Log Analytics</tspan></text><text font-size="11.5" font-weight="400" fill="#504e4b" text-anchor="middle"><tspan x="380.0" y="137.0">Tabelas e KQL</tspan></text><rect x="468.0" y="76" width="120.0" height="92" rx="10" fill="#fff5e3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="13.5" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="528.0" y="110.0">Alertas</tspan></text><text font-size="11.5" font-weight="400" fill="#504e4b" text-anchor="middle"><tspan x="528.0" y="130.0">Regras e grupos</tspan><tspan x="528.0" y="144.0">de ação</tspan></text><rect x="616.0" y="76" width="120.0" height="92" rx="10" fill="#ffe2d3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="13.5" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="676.0" y="117.0">Workbooks</tspan></text><text font-size="11.5" font-weight="400" fill="#504e4b" text-anchor="middle"><tspan x="676.0" y="137.0">Painéis</tspan></text><path d="M146.0 122.0L168.0 122.0" stroke="#504e4b" stroke-width="1.5" fill="none" marker-end="url(#ah)"/><path d="M294.0 122.0L316.0 122.0" stroke="#504e4b" stroke-width="1.5" fill="none" marker-end="url(#ah)"/><path d="M442.0 122.0L464.0 122.0" stroke="#504e4b" stroke-width="1.5" fill="none" marker-end="url(#ah)"/><path d="M590.0 122.0L612.0 122.0" stroke="#504e4b" stroke-width="1.5" fill="none" marker-end="url(#ah)"/></svg><figcaption>Fluxo de dados no Azure Monitor. Diagrama autoral.</figcaption></figure>
+<h2 id="config"><span class="n">02</span>Configuração passo a passo</h2>
+<ol class="steps"><li><b>Crie o workspace</b>No grupo de recursos de gestão, com retenção interativa adequada (30 a 90 dias) e arquivo de longo prazo para auditoria.</li><li><b>Diagnóstico por política</b>Use as iniciativas do Azure Policy que habilitam configurações de diagnóstico em escala para os tipos de recurso críticos.</li><li><b>DCR para VMs</b>Regras de coleta com eventos do Windows (System, Application, Security filtrado), Syslog e contadores de desempenho; associe por política.</li><li><b>VM Insights</b>Habilite para mapa de dependências e desempenho padronizado.</li><li><b>Grupos de ação</b>E-mail do time, integração com ITSM ou webhook para Teams; um por equipe e severidade.</li><li><b>Alertas</b>Métricas para CPU, disco e disponibilidade; logs para eventos e padrões; recomendados da Microsoft como ponto de partida.</li></ol><pre class="cli">// KQL: VMs sem heartbeat nos últimos 10 minutos
+Heartbeat
+| summarize Ultimo = max(TimeGenerated) by Computer
+| where Ultimo &lt; ago(10m)
+
+// Volume ingerido por tabela nos últimos 30 dias (GB)
+Usage
+| where TimeGenerated &gt; ago(30d) and IsBillable
+| summarize GB = sum(Quantity) / 1024 by DataType
+| sort by GB desc</pre>
+<h2 id="custos"><span class="n">03</span>Custo de ingestão</h2>
+<ul><li>Consulte a tabela <code>Usage</code> semanalmente: normalmente 3 ou 4 tabelas respondem pela maior parte do custo.</li><li>Filtre na origem com transformações na DCR (por exemplo, eventos de segurança só com IDs relevantes).</li><li>Use o plano de tabela <b>Basic/Auxiliary</b> para logs volumosos e pouco consultados.</li><li>Nível de compromisso (commitment tier) quando a ingestão diária for estável e alta.</li><li>Cap diário só como proteção contra explosão, nunca como controle normal: perder logs de segurança é pior que pagar.</li></ul><div class="call ok"><b class="t">Sentinel no mesmo workspace</b><p>Se usar Microsoft Sentinel, planeje o workspace pensando nele desde o início; veja o guia SIEM com Sentinel.</p></div>
+<h2 id="checklist"><span class="n">04</span>Checklist</h2>
+<div class="ck-bar"><span id="ck-count">0 concluídos</span><button type="button" id="ck-reset">Limpar marcações</button></div><h3>Desenho</h3><ul class="checklist"><li><label><input type="checkbox" data-k="c1"><span>Número de workspaces justificado</span></label></li><li><label><input type="checkbox" data-k="c2"><span>Retenção definida</span></label></li><li><label><input type="checkbox" data-k="c3"><span>RBAC por recurso</span></label></li></ul><h3>Coleta</h3><ul class="checklist"><li><label><input type="checkbox" data-k="c4"><span>Diagnóstico por Azure Policy</span></label></li><li><label><input type="checkbox" data-k="c5"><span>AMA com DCR</span></label></li><li><label><input type="checkbox" data-k="c6"><span>Servidores on-premises via Arc</span></label></li></ul><h3>Alertas e custo</h3><ul class="checklist"><li><label><input type="checkbox" data-k="c7"><span>Grupos de ação por equipe</span></label></li><li><label><input type="checkbox" data-k="c8"><span>Alertas de heartbeat e disponibilidade</span></label></li><li><label><input type="checkbox" data-k="c9"><span>Revisão semanal da tabela Usage</span></label></li><li><label><input type="checkbox" data-k="c10"><span>Transformações na DCR</span></label></li></ul>
+<h2 id="fontes"><span class="n">05</span>Fontes para aprofundar</h2>
+<ul><li><a href="https://learn.microsoft.com/pt-br/azure/azure-monitor/overview" target="_blank" rel="noopener">Visão geral do Azure Monitor</a></li><li><a href="https://learn.microsoft.com/pt-br/azure/azure-monitor/logs/workspace-design" target="_blank" rel="noopener">Desenho de workspace do Log Analytics</a></li><li><a href="https://learn.microsoft.com/pt-br/azure/azure-monitor/agents/azure-monitor-agent-overview" target="_blank" rel="noopener">Azure Monitor Agent</a></li><li><a href="https://learn.microsoft.com/pt-br/azure/azure-monitor/best-practices-cost" target="_blank" rel="noopener">Práticas de custo do Azure Monitor</a></li></ul>
+
+<div class="call ok"><b class="t">Quer um guia sobre outro tema?</b><p>Faça um <a href="../pedidos/">pedido de guia</a>: os temas mais pedidos viram novos guias.</p></div><div class="call"><p>© 2026 André Ferreira · Guia sob licença <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Material independente, escrito com palavras próprias a partir de documentação pública e experiência de campo. Marcas citadas pertencem aos seus donos. Fornecido sem garantia; valide em laboratório antes de aplicar em produção. Diagramas autorais. Consultado em novembro de 2026.</p></div>
+</article>
+
+<aside class="gtoc" aria-label="Nesta página"><span class="label">Nesta página</span><ol>
+<li><a href="#antes">00 · Antes de começar</a></li><li><a href="#arquitetura">01 · Arquitetura de coleta</a></li><li><a href="#config">02 · Configuração passo a passo</a></li><li><a href="#custos">03 · Custo de ingestão</a></li><li><a href="#checklist">04 · Checklist</a></li><li><a href="#fontes">05 · Fontes</a></li>
+</ol></aside>
+</div>
+<script>
+(function(){
+  var KEY='azure-monitor-log-analytics-checklist', st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var boxes=document.querySelectorAll('.checklist input');
+  function upd(){var n=0;boxes.forEach(function(b){if(b.checked)n++});var c=document.getElementById('ck-count');if(c)c.textContent=n+' de '+boxes.length+' concluídos';}
+  boxes.forEach(function(b){b.checked=!!st[b.dataset.k];b.addEventListener('change',function(){st[b.dataset.k]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}upd();});});
+  var r=document.getElementById('ck-reset');if(r)r.addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});st={};try{localStorage.removeItem(KEY)}catch(e){}upd();});
+  upd();
+  var links=document.querySelectorAll('.gtoc a'), secs=[].map.call(links,function(a){return document.querySelector(a.getAttribute('href'))});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'0px 0px -70% 0px'});secs.forEach(function(s){s&&io.observe(s)});}
+})();
+</script>
+</main>
+<footer class="in foot">
+  <a class="logo" href="../../" aria-label="Início">A<span>/</span>F</a>
+  <nav aria-label="Rodapé"><a href="../../">Início</a><a href="../../artigos/">Artigos</a><a href="../">Guias</a><a href="../../#contato">Contato</a><a href="https://www.linkedin.com/in/andreferreira-infrati/" target="_blank" rel="noopener">LinkedIn</a></nav>
+  <small>© 2026 André Ferreira · Guias sob licença CC BY-NC 4.0</small>
+</footer>
+</div>
+<script data-goatcounter="https://andreferreira.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

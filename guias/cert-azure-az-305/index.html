@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Azure AZ-305 · Trilha de prova · Guias · André Ferreira</title>
+<meta name="description" content="Trilha de preparação em português para a prova AZ-305 (Azure Solutions Architect Expert): domínios da lista de abril de 2026, decisões de arquitetura, plano de 8 semanas e autoavaliação com cenários.">
+<meta property="og:title" content="Azure AZ-305 · Trilha de prova · Guias · André Ferreira">
+<meta property="og:description" content="Trilha de preparação em português para a prova AZ-305 (Azure Solutions Architect Expert): domínios da lista de abril de 2026, decisões de arquitetura, plano de 8 semanas e autoavaliação com cenários.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://andre0silva.github.io/guias/cert-azure-az-305/">
+<meta property="og:image" content="https://andre0silva.github.io/assets/andre.jpg">
+<link rel="canonical" href="https://andre0silva.github.io/guias/cert-azure-az-305/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232d2a27'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='14' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EAF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css?v=20261030d">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</svg>
+<div class="frame">
+<header class="in top">
+  <a class="logo" href="../../" aria-label="André Ferreira, início">A<span>/</span>F</a>
+  <nav aria-label="Seções"><a href="../../#projetos">Projetos</a><a href="../../artigos/">Artigos</a><a href="../" aria-current="page">Guias</a><a href="../../#contato">Contato</a></nav>
+</header>
+<main class="in">
+<style>
+.guide-wrap{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:48px;padding-bottom:clamp(48px,7vw,80px)}
+.gtoc{position:sticky;top:20px;align-self:start;font-size:.88rem;border-left:2px solid var(--line);padding-left:16px}
+.gtoc ol{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.gtoc a{color:var(--muted);text-decoration:none}
+.gtoc a:hover,.gtoc a.on{color:var(--accent)}
+.gbody{min-width:0;max-width:78ch}
+.gbody h2{font-size:clamp(1.45rem,2.8vw,1.85rem);font-weight:800;margin:56px 0 14px;display:flex;gap:12px;align-items:baseline}
+.gbody h2 .n{font-family:var(--mono);font-size:.8rem;color:var(--mark);font-weight:500;letter-spacing:.06em}
+.gbody h3{font-size:1.12rem;font-weight:700;margin:28px 0 10px}
+.gbody p{margin:0 0 14px}
+.gbody ul,.gbody ol{margin:0 0 16px;padding-left:22px}
+.gbody li{margin-bottom:7px}
+.gbody li::marker{color:var(--mark)}
+.mpath{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;font-family:var(--mono);font-size:.82rem;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 8px;vertical-align:1px}
+.mpath b{font-weight:500}
+.mpath i{font-style:normal;color:var(--mark)}
+code{font-family:var(--mono);font-size:.86em;background:var(--panel);border-radius:4px;padding:1px 5px}
+.call{border-left:3px solid var(--accent);background:var(--mark-soft);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0}
+.call.warn{border-color:var(--mark);background:#fff0e6}
+.call.ok{border-color:var(--sage);background:var(--accent-soft)}
+.call b.t{display:block;margin-bottom:4px}
+.call p:last-child,.call ul:last-child{margin-bottom:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0 22px}
+.tbl table{border-collapse:collapse;width:100%;font-size:.93rem}
+.tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--panel)}
+.tbl tr:last-child td{border-bottom:0}
+.steps{list-style:none;padding:0!important;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding-left:46px;margin-bottom:18px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:.9rem}
+.steps>li>b:first-child{display:block}
+.led{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:-1px;box-shadow:0 0 0 2px rgba(0,0,0,.06)}
+.diagram{background:var(--panel);border-radius:12px;padding:18px;margin:16px 0 22px}
+.diagram svg{display:block;width:100%;height:auto}
+.intro-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.checklist{list-style:none;padding:0!important;display:grid;gap:6px}
+.checklist li{margin:0}
+.checklist label{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border-radius:8px;padding:9px 12px;cursor:pointer}
+.checklist input{margin-top:5px;accent-color:var(--mark)}
+.checklist input:checked+span{color:var(--muted);text-decoration:line-through}
+.ck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 14px;font-size:.92rem;color:var(--muted)}
+.ck-bar button{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 10px;cursor:pointer}
+@media (max-width:900px){.guide-wrap{grid-template-columns:minmax(0,1fr)}.gtoc{display:none}}
+@media print{.gtoc,.ck-bar button{display:none}.guide-wrap{grid-template-columns:1fr}.gbody h2{break-after:avoid}.tbl,.call{break-inside:avoid}}
+
+
+.diagram{background:#fff;border:1px solid var(--line)}
+.diagram figcaption{font-size:.82rem;color:var(--muted);margin-top:8px}
+.qa{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;background:var(--card)}
+.qa summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;display:flex;gap:10px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"+";font-family:var(--mono);color:var(--mark);width:12px;flex:none}
+.qa[open] summary::before{content:"\2212"}
+.qa div{padding:0 14px 12px 36px}
+.qa div p:last-child{margin-bottom:0}
+pre.cli{font-family:var(--mono);font-size:.82rem;line-height:1.55;background:var(--ink);color:var(--on-ink);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px}
+pre.cli .c{color:#cfe8d4}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 20px}
+.kv div{background:var(--panel);border-radius:10px;padding:12px 14px}
+.kv b{display:block;font-family:var(--display);font-stretch:112%;font-size:1.25rem}
+.kv span{font-size:.84rem;color:var(--muted)}
+
+</style>
+
+<div class="ph" style="padding-bottom:12px">
+<p class="crumb"><a href="../../">Início</a> / <a href="../">Guias</a> / <a href="../#certificacoes">Certificações</a> / Azure AZ-305</p>
+<span class="chip">Certificações</span> <span class="chip m">Nível Especialista</span>
+<h1 style="margin-top:12px">Designing Microsoft Azure Infrastructure Solutions (AZ-305): trilha de preparação</h1>
+<p class="sub">A prova do arquiteto de soluções Azure: identidade, governança e monitoramento, dados, continuidade e infraestrutura, com árvores de decisão, plano de 8 semanas e estudos de caso.</p>
+<div class="intro-meta"><span class="chip m">AZ-305</span><span class="chip m">Arquitetura</span><span class="chip m">Well-Architected</span><span class="chip m">Azure</span><span class="chip m">Certificação</span></div>
+<span class="bar"></span>
+</div>
+
+<div class="guide-wrap">
+<article class="gbody">
+
+<div class="kv"><div><b>Especialista</b><span>nível</span></div><div><b>700</b><span>nota mínima (1 a 1000)</span></div><div><b>AZ-104</b><span>pré-requisito da certificação Expert</span></div><div><b>8 semanas</b><span>plano sugerido</span></div></div>
+<h2 id="antes"><span class="n">00</span>Antes de começar</h2>
+<p>A AZ-305 não pergunta “como configurar”, pergunta “o que recomendar” diante de requisitos de custo, disponibilidade, segurança e esforço. Para obter o título Azure Solutions Architect Expert é preciso ter também a AZ-104 (há trilha dela neste site). Lista de habilidades em vigor desde 17 de abril de 2026.</p><div class="tbl"><table><thead><tr><th>Item</th><th>Detalhe</th></tr></thead><tbody><tr><td>Código</td><td>AZ-305</td></tr><tr><td>Aprovação</td><td>700 em uma escala de 1 a 1000</td></tr><tr><td>Formato</td><td>Questões de cenário e estudos de caso</td></tr><tr><td>Validade</td><td>1 ano, renovável por avaliação online gratuita</td></tr><tr><td>Base</td><td>Well-Architected Framework e Cloud Adoption Framework</td></tr></tbody></table></div>
+<h2 id="dominios"><span class="n">01</span>Domínios e pesos</h2>
+<div class="tbl"><table><thead><tr><th>Domínio</th><th>Peso</th><th>O que dominar</th></tr></thead><tbody><tr><td>1 · Identidade, governança e monitoramento</td><td>25–30%</td><td>Logs e monitoramento, autenticação e autorização, segredos e chaves, hierarquia de management groups e assinaturas, tags, conformidade, governança de identidade</td></tr><tr><td>2 · Armazenamento de dados</td><td>20–25%</td><td>Dados relacionais (camadas, escala, proteção), semiestruturados e não estruturados, custo x desempenho, integração e análise</td></tr><tr><td>3 · Continuidade de negócios</td><td>15–20%</td><td>Backup e DR para computação, bancos e dados não estruturados; alta disponibilidade</td></tr><tr><td>4 · Infraestrutura</td><td>30–35%</td><td>Computação (VM, contêiner, serverless, lote), arquitetura de aplicação (mensageria, eventos, API, cache), migrações, rede (internet, híbrida, desempenho, segurança, balanceamento)</td></tr></tbody></table></div>
+<h2 id="decisoes"><span class="n">02</span>Árvores de decisão mais cobradas</h2>
+<div class="tbl"><table><thead><tr><th>Requisito</th><th>Recomendação típica</th></tr></thead><tbody><tr><td>Balancear HTTP global com WAF</td><td>Azure Front Door</td></tr><tr><td>Balancear HTTP regional com WAF</td><td>Application Gateway</td></tr><tr><td>Balancear TCP/UDP regional</td><td>Azure Load Balancer</td></tr><tr><td>Distribuir por DNS entre regiões</td><td>Traffic Manager</td></tr><tr><td>Mensagens com ordem e transação</td><td>Service Bus</td></tr><tr><td>Eventos reativos leves</td><td>Event Grid</td></tr><tr><td>Telemetria em alto volume</td><td>Event Hubs</td></tr><tr><td>SQL com compatibilidade quase total de instância</td><td>SQL Managed Instance</td></tr><tr><td>Banco NoSQL global com várias consistências</td><td>Azure Cosmos DB</td></tr><tr><td>Segredos sem credencial no código</td><td>Key Vault + managed identity</td></tr></tbody></table></div><figure class="diagram"><svg viewBox="0 0 760 234" role="img" aria-label="Pense como o examinador" font-family="'Source Sans 3',system-ui,sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#504e4b"/></marker></defs><text font-size="16" font-weight="700" fill="#2d2a27" text-anchor="start"><tspan x="24" y="30.0">Pense como o examinador</tspan></text><text font-size="12.5" font-weight="400" fill="#504e4b" text-anchor="start"><tspan x="24" y="52.0">Toda resposta equilibra os cinco pilares do Well-Architected</tspan></text><rect x="24.0" y="76" width="129.6" height="142" rx="12" fill="#fff5e3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="14" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="88.8" y="100.0">Confiabilidade</tspan></text><rect x="34.0" y="120" width="109.6" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="88.8" y="141.0">Zonas e regiões</tspan></text><rect x="34.0" y="160" width="109.6" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="88.8" y="181.0">RTO e RPO</tspan></text><rect x="169.6" y="76" width="129.6" height="142" rx="12" fill="#ffe2d3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="14" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="234.39999999999998" y="100.0">Segurança</tspan></text><rect x="179.6" y="120" width="109.6" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="234.39999999999998" y="141.0">Identidade</tspan></text><rect x="179.6" y="160" width="109.6" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="234.39999999999998" y="181.0">Rede privada</tspan></text><rect x="315.2" y="76" width="129.6" height="142" rx="12" fill="#cfe8d4" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="14" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="380.0" y="100.0">Custo</tspan></text><rect x="325.2" y="120" width="109.6" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="380.0" y="134.5">Menor SKU que</tspan><tspan x="380.0" y="147.5">atende</tspan></text><rect x="325.2" y="160" width="109.6" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="380.0" y="181.0">Reservas</tspan></text><rect x="460.79999999999995" y="76" width="129.6" height="142" rx="12" fill="#fff0c9" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="14" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="525.5999999999999" y="100.0">Operação</tspan></text><rect x="470.79999999999995" y="120" width="109.6" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="525.5999999999999" y="141.0">Menor esforço</tspan></text><rect x="470.79999999999995" y="160" width="109.6" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="525.5999999999999" y="181.0">Automação</tspan></text><rect x="606.4" y="76" width="129.6" height="142" rx="12" fill="#fff5e3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="14" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="671.1999999999999" y="100.0">Desempenho</tspan></text><rect x="616.4" y="120" width="109.6" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="671.1999999999999" y="141.0">Escala</tspan></text><rect x="616.4" y="160" width="109.6" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="671.1999999999999" y="181.0">Cache</tspan></text></svg><figcaption>Pilares do Well-Architected. Diagrama autoral.</figcaption></figure>
+<h2 id="plano"><span class="n">03</span>Plano de 8 semanas</h2>
+<ol class="steps"><li><b>Semanas 1–2 · Identidade e governança</b>Management groups, Policy, RBAC, PIM, Key Vault, Azure Monitor e roteamento de logs.</li><li><b>Semana 3 · Dados relacionais</b>SQL Database (vCore, DTU, serverless, Hyperscale), Managed Instance, réplicas, backup.</li><li><b>Semana 4 · Dados não relacionais e integração</b>Storage (camadas, redundância), Cosmos DB, Data Factory, Synapse/Fabric em alto nível.</li><li><b>Semana 5 · Continuidade</b>Azure Backup, Site Recovery, zonas, pares de regiões, HA por serviço.</li><li><b>Semana 6 · Computação e aplicações</b>VM, VMSS, AKS, Container Apps, Functions, App Service; mensageria, API Management, cache.</li><li><b>Semana 7 · Rede e migração</b>Hub-spoke, Virtual WAN, ExpressRoute x VPN, Private Link, Azure Migrate, Database Migration.</li><li><b>Semana 8 · Estudos de caso</b>Avaliação prática oficial, simulados e revisão das árvores de decisão.</li></ol><div class="call ok"><b class="t">Clouding Academy</b><p>Faça um simulado gratuito como diagnóstico no início e simulados completos na última semana. Some a avaliação prática oficial gratuita do Microsoft Learn. Material independente da Microsoft.</p></div>
+<h2 id="autoavaliacao"><span class="n">04</span>Autoavaliação</h2>
+<p>Questões autorais. Clique na alternativa para ver a resposta.</p><p class="qscore" id="qscore"></p><div class="quiz"><p class="qq"><b>1.</b> Uma aplicação web global precisa de WAF, aceleração e failover entre regiões. O que recomendar?</p><ol class="opts" type="A"><li><button type="button">Application Gateway</button></li><li><button type="button" data-ok="1">Azure Front Door</button></li><li><button type="button">Load Balancer</button></li><li><button type="button">Traffic Manager sozinho</button></li></ol><p class="exp" hidden>Front Door é global, camada 7 e com WAF.</p></div><div class="quiz"><p class="qq"><b>2.</b> Pedidos devem ser processados em ordem, com sessões e transações. Qual serviço?</p><ol class="opts" type="A"><li><button type="button">Event Grid</button></li><li><button type="button" data-ok="1">Service Bus</button></li><li><button type="button">Event Hubs</button></li><li><button type="button">Queue Storage</button></li></ol><p class="exp" hidden>Service Bus oferece sessões FIFO e transações.</p></div><div class="quiz"><p class="qq"><b>3.</b> Migrar SQL Server com SQL Agent e consultas entre bancos, mínimo de mudança, PaaS. O que usar?</p><ol class="opts" type="A"><li><button type="button">Azure SQL Database single</button></li><li><button type="button" data-ok="1">SQL Managed Instance</button></li><li><button type="button">Cosmos DB</button></li><li><button type="button">SQL em VM sempre</button></li></ol><p class="exp" hidden>Managed Instance tem compatibilidade quase total com a instância.</p></div><div class="quiz"><p class="qq"><b>4.</b> Como aplicar a mesma política a dezenas de assinaturas com menor esforço?</p><ol class="opts" type="A"><li><button type="button">Atribuir em cada grupo de recursos</button></li><li><button type="button" data-ok="1">Atribuir no management group</button></li><li><button type="button">Script mensal</button></li><li><button type="button">Tags</button></li></ol><p class="exp" hidden>Políticas herdam pela hierarquia.</p></div><div class="quiz"><p class="qq"><b>5.</b> RPO de minutos e RTO de horas para VMs em outra região. O que recomendar?</p><ol class="opts" type="A"><li><button type="button">Azure Backup apenas</button></li><li><button type="button" data-ok="1">Azure Site Recovery</button></li><li><button type="button">Snapshots manuais</button></li><li><button type="button">Zonas de disponibilidade</button></li></ol><p class="exp" hidden>ASR replica continuamente para outra região.</p></div>
+<h2 id="checklist"><span class="n">05</span>Checklist de prontidão</h2>
+<div class="ck-bar"><span id="ck-count">0 concluídos</span><button type="button" id="ck-reset">Limpar marcações</button></div><h3>Conteúdo</h3><ul class="checklist"><li><label><input type="checkbox" data-k="c1"><span>Quatro domínios revisados</span></label></li><li><label><input type="checkbox" data-k="c2"><span>Árvores de decisão memorizadas</span></label></li><li><label><input type="checkbox" data-k="c3"><span>Pilares do Well-Architected aplicados</span></label></li></ul><h3>Prática</h3><ul class="checklist"><li><label><input type="checkbox" data-k="c4"><span>AZ-104 obtida ou em andamento</span></label></li><li><label><input type="checkbox" data-k="c5"><span>Avaliação prática oficial acima de 80%</span></label></li><li><label><input type="checkbox" data-k="c6"><span>Estudos de caso treinados</span></label></li></ul>
+<h2 id="fontes"><span class="n">06</span>Fontes para aprofundar</h2>
+<ul><li><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-305" target="_blank" rel="noopener">Guia de estudo oficial AZ-305</a></li><li><a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/" target="_blank" rel="noopener">Microsoft Certified: Azure Solutions Architect Expert</a></li><li><a href="https://learn.microsoft.com/pt-br/azure/well-architected/" target="_blank" rel="noopener">Azure Well-Architected Framework</a></li><li><a href="https://learn.microsoft.com/pt-br/azure/architecture/" target="_blank" rel="noopener">Azure Architecture Center</a></li><li><a href="https://clouding.academy/" target="_blank" rel="noopener">Clouding Academy: simulados e flashcards</a></li></ul>
+<style>
+.quiz{background:var(--panel);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+.quiz .qq{margin:0 0 10px}
+.quiz .opts{margin:0;padding-left:22px;display:grid;gap:6px}
+.quiz .opts button{font:inherit;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer;color:var(--fg)}
+.quiz .opts button:hover{border-color:var(--accent)}
+.quiz .opts button.ok{border-color:var(--sage);background:var(--accent-soft)}
+.quiz .opts button.no{border-color:var(--mark);background:#fff0e6}
+.quiz .exp{margin:10px 0 0;font-size:.93rem}
+.qscore{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){var qs=document.querySelectorAll('.quiz'),hit=0,done=0,sc=document.getElementById('qscore');
+function upd(){if(sc)sc.textContent=done?('Acertos: '+hit+' de '+done+' respondidas ('+qs.length+' no total)'):('0 de '+qs.length+' respondidas');}
+qs.forEach(function(q){var bs=q.querySelectorAll('button');bs.forEach(function(b){b.addEventListener('click',function(){if(q.dataset.d)return;q.dataset.d=1;done++;if(b.dataset.ok){hit++;b.classList.add('ok');}else{b.classList.add('no');bs.forEach(function(x){if(x.dataset.ok)x.classList.add('ok')});}q.querySelector('.exp').hidden=false;upd();});});});upd();});
+</script>
+<div class="call ok"><b class="t">Quer um guia sobre outro tema?</b><p>Faça um <a href="../pedidos/">pedido de guia</a>: os temas mais pedidos viram novos guias.</p></div><div class="call"><p>© 2026 André Ferreira · Guia sob licença <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Material independente, escrito com palavras próprias a partir de documentação pública e experiência de campo. Marcas citadas pertencem aos seus donos. Fornecido sem garantia; valide em laboratório antes de aplicar em produção. Diagramas autorais. Consultado em novembro de 2026.</p></div>
+</article>
+
+<aside class="gtoc" aria-label="Nesta página"><span class="label">Nesta página</span><ol>
+<li><a href="#antes">00 · Antes de começar</a></li><li><a href="#dominios">01 · Domínios e pesos</a></li><li><a href="#decisoes">02 · Árvores de decisão mais cobradas</a></li><li><a href="#plano">03 · Plano de 8 semanas</a></li><li><a href="#autoavaliacao">04 · Autoavaliação</a></li><li><a href="#checklist">05 · Checklist de prontidão</a></li><li><a href="#fontes">06 · Fontes</a></li>
+</ol></aside>
+</div>
+<script>
+(function(){
+  var KEY='cert-azure-az-305-checklist', st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var boxes=document.querySelectorAll('.checklist input');
+  function upd(){var n=0;boxes.forEach(function(b){if(b.checked)n++});var c=document.getElementById('ck-count');if(c)c.textContent=n+' de '+boxes.length+' concluídos';}
+  boxes.forEach(function(b){b.checked=!!st[b.dataset.k];b.addEventListener('change',function(){st[b.dataset.k]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}upd();});});
+  var r=document.getElementById('ck-reset');if(r)r.addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});st={};try{localStorage.removeItem(KEY)}catch(e){}upd();});
+  upd();
+  var links=document.querySelectorAll('.gtoc a'), secs=[].map.call(links,function(a){return document.querySelector(a.getAttribute('href'))});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'0px 0px -70% 0px'});secs.forEach(function(s){s&&io.observe(s)});}
+})();
+</script>
+</main>
+<footer class="in foot">
+  <a class="logo" href="../../" aria-label="Início">A<span>/</span>F</a>
+  <nav aria-label="Rodapé"><a href="../../">Início</a><a href="../../artigos/">Artigos</a><a href="../">Guias</a><a href="../../#contato">Contato</a><a href="https://www.linkedin.com/in/andreferreira-infrati/" target="_blank" rel="noopener">LinkedIn</a></nav>
+  <small>© 2026 André Ferreira · Guias sob licença CC BY-NC 4.0</small>
+</footer>
+</div>
+<script data-goatcounter="https://andreferreira.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

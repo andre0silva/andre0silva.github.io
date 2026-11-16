@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel executivo de TI · Guias · André Ferreira</title>
+<meta name="description" content="Guia em português para montar um painel executivo de TI: escolha de indicadores, metas, disponibilidade de serviços de negócio, SLA, segurança, custos, fontes de dados e ritual de revisão.">
+<meta property="og:title" content="Painel executivo de TI · Guias · André Ferreira">
+<meta property="og:description" content="Guia em português para montar um painel executivo de TI: escolha de indicadores, metas, disponibilidade de serviços de negócio, SLA, segurança, custos, fontes de dados e ritual de revisão.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://andre0silva.github.io/guias/dashboard-executivo-ti/">
+<meta property="og:image" content="https://andre0silva.github.io/assets/andre.jpg">
+<link rel="canonical" href="https://andre0silva.github.io/guias/dashboard-executivo-ti/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232d2a27'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='14' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EAF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css?v=20261030d">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</svg>
+<div class="frame">
+<header class="in top">
+  <a class="logo" href="../../" aria-label="André Ferreira, início">A<span>/</span>F</a>
+  <nav aria-label="Seções"><a href="../../#projetos">Projetos</a><a href="../../artigos/">Artigos</a><a href="../" aria-current="page">Guias</a><a href="../../#contato">Contato</a></nav>
+</header>
+<main class="in">
+<style>
+.guide-wrap{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:48px;padding-bottom:clamp(48px,7vw,80px)}
+.gtoc{position:sticky;top:20px;align-self:start;font-size:.88rem;border-left:2px solid var(--line);padding-left:16px}
+.gtoc ol{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.gtoc a{color:var(--muted);text-decoration:none}
+.gtoc a:hover,.gtoc a.on{color:var(--accent)}
+.gbody{min-width:0;max-width:78ch}
+.gbody h2{font-size:clamp(1.45rem,2.8vw,1.85rem);font-weight:800;margin:56px 0 14px;display:flex;gap:12px;align-items:baseline}
+.gbody h2 .n{font-family:var(--mono);font-size:.8rem;color:var(--mark);font-weight:500;letter-spacing:.06em}
+.gbody h3{font-size:1.12rem;font-weight:700;margin:28px 0 10px}
+.gbody p{margin:0 0 14px}
+.gbody ul,.gbody ol{margin:0 0 16px;padding-left:22px}
+.gbody li{margin-bottom:7px}
+.gbody li::marker{color:var(--mark)}
+.mpath{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;font-family:var(--mono);font-size:.82rem;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 8px;vertical-align:1px}
+.mpath b{font-weight:500}
+.mpath i{font-style:normal;color:var(--mark)}
+code{font-family:var(--mono);font-size:.86em;background:var(--panel);border-radius:4px;padding:1px 5px}
+.call{border-left:3px solid var(--accent);background:var(--mark-soft);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0}
+.call.warn{border-color:var(--mark);background:#fff0e6}
+.call.ok{border-color:var(--sage);background:var(--accent-soft)}
+.call b.t{display:block;margin-bottom:4px}
+.call p:last-child,.call ul:last-child{margin-bottom:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0 22px}
+.tbl table{border-collapse:collapse;width:100%;font-size:.93rem}
+.tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--panel)}
+.tbl tr:last-child td{border-bottom:0}
+.steps{list-style:none;padding:0!important;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding-left:46px;margin-bottom:18px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:.9rem}
+.steps>li>b:first-child{display:block}
+.led{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:-1px;box-shadow:0 0 0 2px rgba(0,0,0,.06)}
+.diagram{background:var(--panel);border-radius:12px;padding:18px;margin:16px 0 22px}
+.diagram svg{display:block;width:100%;height:auto}
+.intro-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.checklist{list-style:none;padding:0!important;display:grid;gap:6px}
+.checklist li{margin:0}
+.checklist label{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border-radius:8px;padding:9px 12px;cursor:pointer}
+.checklist input{margin-top:5px;accent-color:var(--mark)}
+.checklist input:checked+span{color:var(--muted);text-decoration:line-through}
+.ck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 14px;font-size:.92rem;color:var(--muted)}
+.ck-bar button{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 10px;cursor:pointer}
+@media (max-width:900px){.guide-wrap{grid-template-columns:minmax(0,1fr)}.gtoc{display:none}}
+@media print{.gtoc,.ck-bar button{display:none}.guide-wrap{grid-template-columns:1fr}.gbody h2{break-after:avoid}.tbl,.call{break-inside:avoid}}
+
+
+.diagram{background:#fff;border:1px solid var(--line)}
+.diagram figcaption{font-size:.82rem;color:var(--muted);margin-top:8px}
+.qa{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;background:var(--card)}
+.qa summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;display:flex;gap:10px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"+";font-family:var(--mono);color:var(--mark);width:12px;flex:none}
+.qa[open] summary::before{content:"\2212"}
+.qa div{padding:0 14px 12px 36px}
+.qa div p:last-child{margin-bottom:0}
+pre.cli{font-family:var(--mono);font-size:.82rem;line-height:1.55;background:var(--ink);color:var(--on-ink);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px}
+pre.cli .c{color:#cfe8d4}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 20px}
+.kv div{background:var(--panel);border-radius:10px;padding:12px 14px}
+.kv b{display:block;font-family:var(--display);font-stretch:112%;font-size:1.25rem}
+.kv span{font-size:.84rem;color:var(--muted)}
+
+</style>
+
+<div class="ph" style="padding-bottom:12px">
+<p class="crumb"><a href="../../">Início</a> / <a href="../">Guias</a> / <a href="../#observabilidade">Observabilidade</a> / Painel executivo</p>
+<span class="chip">Observabilidade</span> <span class="chip m">Nível Pleno</span>
+<h1 style="margin-top:12px">Painel executivo de TI: do dado técnico à decisão</h1>
+<p class="sub">Como transformar métricas de monitoramento e service desk em um painel que diretoria entende: indicadores, metas, fontes, cadência e formato.</p>
+<div class="intro-meta"><span class="chip m">Indicadores</span><span class="chip m">KPI</span><span class="chip m">SLA</span><span class="chip m">Grafana</span><span class="chip m">Gestão</span></div>
+<span class="bar"></span>
+</div>
+
+<div class="guide-wrap">
+<article class="gbody">
+
+<div class="kv"><div><b>Pleno</b><span>nível</span></div><div><b>8 a 12</b><span>indicadores no máximo</span></div><div><b>Mensal</b><span>revisão com a diretoria</span></div><div><b>1 página</b><span>formato</span></div></div>
+<h2 id="antes"><span class="n">00</span>Antes de começar</h2>
+<p>Diretoria não quer saber de CPU de servidor. Quer saber se os serviços de negócio funcionaram, se a TI cumpre o combinado, quanto custa e qual o risco. O painel executivo é a tradução disso, com poucos números e tendência.</p>
+<h2 id="indicadores"><span class="n">01</span>Indicadores sugeridos</h2>
+<figure class="diagram"><svg viewBox="0 0 760 274" role="img" aria-label="Quatro perspectivas, poucos números" font-family="'Source Sans 3',system-ui,sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#504e4b"/></marker></defs><text font-size="16" font-weight="700" fill="#2d2a27" text-anchor="start"><tspan x="24" y="30.0">Quatro perspectivas, poucos números</tspan></text><text font-size="12.5" font-weight="400" fill="#504e4b" text-anchor="start"><tspan x="24" y="52.0">Cada indicador com meta, tendência e dono</tspan></text><rect x="24.0" y="76" width="166.0" height="182" rx="12" fill="#fff5e3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="14" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="107.0" y="100.0">Serviço</tspan></text><rect x="34.0" y="120" width="146.0" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="107.0" y="134.5">Disponibilidade dos</tspan><tspan x="107.0" y="147.5">serviços de negócio</tspan></text><rect x="34.0" y="160" width="146.0" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="107.0" y="174.5">Incidentes P1/P2 no</tspan><tspan x="107.0" y="187.5">mês</tspan></text><rect x="34.0" y="200" width="146.0" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="107.0" y="214.5">Tempo médio de</tspan><tspan x="107.0" y="227.5">restauração</tspan></text><rect x="206.0" y="76" width="166.0" height="182" rx="12" fill="#cfe8d4" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="14" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="289.0" y="100.0">Atendimento</tspan></text><rect x="216.0" y="120" width="146.0" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="289.0" y="141.0">SLA cumprido (%)</tspan></text><rect x="216.0" y="160" width="146.0" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="289.0" y="181.0">Backlog e idade</tspan></text><rect x="216.0" y="200" width="146.0" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="289.0" y="221.0">Satisfação (CSAT)</tspan></text><rect x="388.0" y="76" width="166.0" height="182" rx="12" fill="#ffe2d3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="14" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="471.0" y="100.0">Segurança</tspan></text><rect x="398.0" y="120" width="146.0" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="471.0" y="134.5">Vulnerabilidades</tspan><tspan x="471.0" y="147.5">críticas abertas</tspan></text><rect x="398.0" y="160" width="146.0" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="471.0" y="181.0">Cobertura de MFA e EDR</tspan></text><rect x="398.0" y="200" width="146.0" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="471.0" y="214.5">Teste de restore em</tspan><tspan x="471.0" y="227.5">dia</tspan></text><rect x="570.0" y="76" width="166.0" height="182" rx="12" fill="#fff0c9" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="14" font-weight="700" fill="#2d2a27" text-anchor="middle"><tspan x="653.0" y="100.0">Custo e projetos</tspan></text><rect x="580.0" y="120" width="146.0" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="653.0" y="141.0">Custo vs. orçamento</tspan></text><rect x="580.0" y="160" width="146.0" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="653.0" y="174.5">Custo de nuvem por</tspan><tspan x="653.0" y="187.5">serviço</tspan></text><rect x="580.0" y="200" width="146.0" height="34" rx="7" fill="#ffffff" stroke="#d9d0c8"/><text font-size="11.5" font-weight="400" fill="#2d2a27" text-anchor="middle"><tspan x="653.0" y="221.0">Projetos no prazo</tspan></text></svg><figcaption>Perspectivas do painel. Diagrama autoral.</figcaption></figure><div class="tbl"><table><thead><tr><th>Indicador</th><th>Como medir</th><th>Meta exemplo</th></tr></thead><tbody><tr><td>Disponibilidade de serviço de negócio</td><td>Monitoramento sintético da jornada (login, pedido, faturamento), não ping</td><td>99,5% no horário comercial</td></tr><tr><td>MTTR de P1</td><td>Abertura até restauração no ITSM</td><td>< 4 h</td></tr><tr><td>SLA cumprido</td><td>Chamados dentro do prazo / total</td><td>≥ 90%</td></tr><tr><td>Vulnerabilidades críticas > 30 dias</td><td>Ferramenta de gestão de vulnerabilidades</td><td>0</td></tr><tr><td>Custo de TI vs. orçamento</td><td>Financeiro + faturas de nuvem</td><td>±5%</td></tr></tbody></table></div>
+<h2 id="construcao"><span class="n">02</span>Construção passo a passo</h2>
+<ol class="steps"><li><b>Entreviste quem decide</b>Pergunte que decisão o painel deve apoiar. Indicador sem decisão associada sai.</li><li><b>Mapeie serviços de negócio</b>Liste 5 a 10 serviços (vendas, logística, folha) e os componentes de TI de cada um, a partir do CMDB.</li><li><b>Defina fonte e fórmula</b>Para cada indicador: sistema de origem, cálculo, frequência e dono. Escreva numa ficha.</li><li><b>Automatize a coleta</b>Grafana, Power BI ou similar lendo do monitoramento, ITSM e custos; nada copiado à mão.</li><li><b>Desenhe em uma página</b>Número atual, meta, seta de tendência e cor; detalhes em páginas de apoio.</li><li><b>Ritual mensal</b>Reunião curta: o que piorou, por quê, o que será feito e quem decide.</li></ol><div class="call warn"><b class="t">Verde demais</b><p>Painel sempre verde ou tem metas frouxas ou mede a coisa errada. Ajuste as metas a cada semestre com base no histórico.</p></div>
+<h2 id="erros"><span class="n">03</span>Erros comuns</h2>
+<ul><li>Disponibilidade calculada por servidor ligado em vez de jornada do usuário funcionando.</li><li>Mais de 15 indicadores: ninguém lê.</li><li>Números sem meta nem tendência: não dá para saber se é bom ou ruim.</li><li>Indicadores que a TI não consegue influenciar.</li></ul><p>Para a base técnica de SLO e alertas, veja os guias <a href="../alertas-slo/">alertas e SLO</a> e <a href="../monitoramento-sintetico-rum/">monitoramento sintético</a>.</p>
+<h2 id="checklist"><span class="n">04</span>Checklist</h2>
+<div class="ck-bar"><span id="ck-count">0 concluídos</span><button type="button" id="ck-reset">Limpar marcações</button></div><h3>Definição</h3><ul class="checklist"><li><label><input type="checkbox" data-k="c1"><span>Decisões mapeadas com a diretoria</span></label></li><li><label><input type="checkbox" data-k="c2"><span>Serviços de negócio listados</span></label></li><li><label><input type="checkbox" data-k="c3"><span>Ficha por indicador</span></label></li></ul><h3>Construção</h3><ul class="checklist"><li><label><input type="checkbox" data-k="c4"><span>Coleta automatizada</span></label></li><li><label><input type="checkbox" data-k="c5"><span>Meta e tendência em cada número</span></label></li><li><label><input type="checkbox" data-k="c6"><span>Uma página principal</span></label></li></ul><h3>Uso</h3><ul class="checklist"><li><label><input type="checkbox" data-k="c7"><span>Ritual mensal agendado</span></label></li><li><label><input type="checkbox" data-k="c8"><span>Ações registradas</span></label></li><li><label><input type="checkbox" data-k="c9"><span>Metas revisadas no semestre</span></label></li></ul>
+<h2 id="fontes"><span class="n">05</span>Fontes para aprofundar</h2>
+<ul><li><a href="https://sre.google/sre-book/monitoring-distributed-systems/" target="_blank" rel="noopener">Google SRE Book: monitoring distributed systems</a></li><li><a href="https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/best-practices/" target="_blank" rel="noopener">Grafana: boas práticas de dashboards</a></li><li><a href="https://www.axelos.com/certifications/itil-service-management" target="_blank" rel="noopener">ITIL 4: medição e relatórios (Axelos/PeopleCert)</a></li></ul>
+
+<div class="call ok"><b class="t">Quer um guia sobre outro tema?</b><p>Faça um <a href="../pedidos/">pedido de guia</a>: os temas mais pedidos viram novos guias.</p></div><div class="call"><p>© 2026 André Ferreira · Guia sob licença <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Material independente, escrito com palavras próprias a partir de documentação pública e experiência de campo. Marcas citadas pertencem aos seus donos. Fornecido sem garantia; valide em laboratório antes de aplicar em produção. Diagramas autorais. Consultado em novembro de 2026.</p></div>
+</article>
+
+<aside class="gtoc" aria-label="Nesta página"><span class="label">Nesta página</span><ol>
+<li><a href="#antes">00 · Antes de começar</a></li><li><a href="#indicadores">01 · Indicadores sugeridos</a></li><li><a href="#construcao">02 · Construção passo a passo</a></li><li><a href="#erros">03 · Erros comuns</a></li><li><a href="#checklist">04 · Checklist</a></li><li><a href="#fontes">05 · Fontes</a></li>
+</ol></aside>
+</div>
+<script>
+(function(){
+  var KEY='dashboard-executivo-ti-checklist', st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var boxes=document.querySelectorAll('.checklist input');
+  function upd(){var n=0;boxes.forEach(function(b){if(b.checked)n++});var c=document.getElementById('ck-count');if(c)c.textContent=n+' de '+boxes.length+' concluídos';}
+  boxes.forEach(function(b){b.checked=!!st[b.dataset.k];b.addEventListener('change',function(){st[b.dataset.k]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}upd();});});
+  var r=document.getElementById('ck-reset');if(r)r.addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});st={};try{localStorage.removeItem(KEY)}catch(e){}upd();});
+  upd();
+  var links=document.querySelectorAll('.gtoc a'), secs=[].map.call(links,function(a){return document.querySelector(a.getAttribute('href'))});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'0px 0px -70% 0px'});secs.forEach(function(s){s&&io.observe(s)});}
+})();
+</script>
+</main>
+<footer class="in foot">
+  <a class="logo" href="../../" aria-label="Início">A<span>/</span>F</a>
+  <nav aria-label="Rodapé"><a href="../../">Início</a><a href="../../artigos/">Artigos</a><a href="../">Guias</a><a href="../../#contato">Contato</a><a href="https://www.linkedin.com/in/andreferreira-infrati/" target="_blank" rel="noopener">LinkedIn</a></nav>
+  <small>© 2026 André Ferreira · Guias sob licença CC BY-NC 4.0</small>
+</footer>
+</div>
+<script data-goatcounter="https://andreferreira.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

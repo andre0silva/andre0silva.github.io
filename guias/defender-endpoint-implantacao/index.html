@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Microsoft Defender for Endpoint · Implantação · Guias · André Ferreira</title>
+<meta name="description" content="Guia em português de implantação do Microsoft Defender for Endpoint: licenças, onboarding via Intune e GPO, antivírus, regras de redução de superfície de ataque, EDR em modo bloqueio e operação.">
+<meta property="og:title" content="Microsoft Defender for Endpoint · Implantação · Guias · André Ferreira">
+<meta property="og:description" content="Guia em português de implantação do Microsoft Defender for Endpoint: licenças, onboarding via Intune e GPO, antivírus, regras de redução de superfície de ataque, EDR em modo bloqueio e operação.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://andre0silva.github.io/guias/defender-endpoint-implantacao/">
+<meta property="og:image" content="https://andre0silva.github.io/assets/andre.jpg">
+<link rel="canonical" href="https://andre0silva.github.io/guias/defender-endpoint-implantacao/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232d2a27'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='14' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EAF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css?v=20261030d">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</svg>
+<div class="frame">
+<header class="in top">
+  <a class="logo" href="../../" aria-label="André Ferreira, início">A<span>/</span>F</a>
+  <nav aria-label="Seções"><a href="../../#projetos">Projetos</a><a href="../../artigos/">Artigos</a><a href="../" aria-current="page">Guias</a><a href="../../#contato">Contato</a></nav>
+</header>
+<main class="in">
+<style>
+.guide-wrap{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:48px;padding-bottom:clamp(48px,7vw,80px)}
+.gtoc{position:sticky;top:20px;align-self:start;font-size:.88rem;border-left:2px solid var(--line);padding-left:16px}
+.gtoc ol{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.gtoc a{color:var(--muted);text-decoration:none}
+.gtoc a:hover,.gtoc a.on{color:var(--accent)}
+.gbody{min-width:0;max-width:78ch}
+.gbody h2{font-size:clamp(1.45rem,2.8vw,1.85rem);font-weight:800;margin:56px 0 14px;display:flex;gap:12px;align-items:baseline}
+.gbody h2 .n{font-family:var(--mono);font-size:.8rem;color:var(--mark);font-weight:500;letter-spacing:.06em}
+.gbody h3{font-size:1.12rem;font-weight:700;margin:28px 0 10px}
+.gbody p{margin:0 0 14px}
+.gbody ul,.gbody ol{margin:0 0 16px;padding-left:22px}
+.gbody li{margin-bottom:7px}
+.gbody li::marker{color:var(--mark)}
+.mpath{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;font-family:var(--mono);font-size:.82rem;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 8px;vertical-align:1px}
+.mpath b{font-weight:500}
+.mpath i{font-style:normal;color:var(--mark)}
+code{font-family:var(--mono);font-size:.86em;background:var(--panel);border-radius:4px;padding:1px 5px}
+.call{border-left:3px solid var(--accent);background:var(--mark-soft);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0}
+.call.warn{border-color:var(--mark);background:#fff0e6}
+.call.ok{border-color:var(--sage);background:var(--accent-soft)}
+.call b.t{display:block;margin-bottom:4px}
+.call p:last-child,.call ul:last-child{margin-bottom:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0 22px}
+.tbl table{border-collapse:collapse;width:100%;font-size:.93rem}
+.tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--panel)}
+.tbl tr:last-child td{border-bottom:0}
+.steps{list-style:none;padding:0!important;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding-left:46px;margin-bottom:18px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:.9rem}
+.steps>li>b:first-child{display:block}
+.led{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:-1px;box-shadow:0 0 0 2px rgba(0,0,0,.06)}
+.diagram{background:var(--panel);border-radius:12px;padding:18px;margin:16px 0 22px}
+.diagram svg{display:block;width:100%;height:auto}
+.intro-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.checklist{list-style:none;padding:0!important;display:grid;gap:6px}
+.checklist li{margin:0}
+.checklist label{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border-radius:8px;padding:9px 12px;cursor:pointer}
+.checklist input{margin-top:5px;accent-color:var(--mark)}
+.checklist input:checked+span{color:var(--muted);text-decoration:line-through}
+.ck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 14px;font-size:.92rem;color:var(--muted)}
+.ck-bar button{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 10px;cursor:pointer}
+@media (max-width:900px){.guide-wrap{grid-template-columns:minmax(0,1fr)}.gtoc{display:none}}
+@media print{.gtoc,.ck-bar button{display:none}.guide-wrap{grid-template-columns:1fr}.gbody h2{break-after:avoid}.tbl,.call{break-inside:avoid}}
+
+
+.diagram{background:#fff;border:1px solid var(--line)}
+.diagram figcaption{font-size:.82rem;color:var(--muted);margin-top:8px}
+.qa{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;background:var(--card)}
+.qa summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;display:flex;gap:10px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"+";font-family:var(--mono);color:var(--mark);width:12px;flex:none}
+.qa[open] summary::before{content:"\2212"}
+.qa div{padding:0 14px 12px 36px}
+.qa div p:last-child{margin-bottom:0}
+pre.cli{font-family:var(--mono);font-size:.82rem;line-height:1.55;background:var(--ink);color:var(--on-ink);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px}
+pre.cli .c{color:#cfe8d4}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 20px}
+.kv div{background:var(--panel);border-radius:10px;padding:12px 14px}
+.kv b{display:block;font-family:var(--display);font-stretch:112%;font-size:1.25rem}
+.kv span{font-size:.84rem;color:var(--muted)}
+
+</style>
+
+<div class="ph" style="padding-bottom:12px">
+<p class="crumb"><a href="../../">Início</a> / <a href="../">Guias</a> / <a href="../#seguranca">Segurança</a> / Defender for Endpoint</p>
+<span class="chip">Segurança</span> <span class="chip m">Nível Pleno</span>
+<h1 style="margin-top:12px">Implantação do Microsoft Defender for Endpoint</h1>
+<p class="sub">Onboarding de estações e servidores, antivírus em modo ativo, regras ASR em auditoria, isolamento, grupos de dispositivos e operação diária no portal do Defender.</p>
+<div class="intro-meta"><span class="chip m">Defender for Endpoint</span><span class="chip m">EDR</span><span class="chip m">ASR</span><span class="chip m">Intune</span><span class="chip m">XDR</span></div>
+<span class="bar"></span>
+</div>
+
+<div class="guide-wrap">
+<article class="gbody">
+
+<div class="kv"><div><b>Pleno</b><span>nível</span></div><div><b>30 dias</b><span>ASR em auditoria</span></div><div><b>100%</b><span>dispositivos com sensor</span></div><div><b>Plano 2</b><span>para EDR completo</span></div></div>
+<h2 id="antes"><span class="n">00</span>Antes de começar</h2>
+<div class="tbl"><table><thead><tr><th>Item</th><th>Decisão</th></tr></thead><tbody><tr><td>Licença</td><td>Plano 1 (prevenção) ou Plano 2 (EDR, investigação automatizada, caça). Servidores: Defender for Servers via Defender for Cloud</td></tr><tr><td>Ferramenta de onboarding</td><td>Intune (preferível), Configuration Manager, GPO ou script local para piloto</td></tr><tr><td>Antivírus atual</td><td>Se houver outro AV, o Defender entra em modo passivo até a troca</td></tr><tr><td>Permissões</td><td>RBAC unificado do Defender XDR com funções por equipe (SOC, suporte, leitura)</td></tr></tbody></table></div>
+<h2 id="arquitetura"><span class="n">01</span>Arquitetura</h2>
+<figure class="diagram"><svg viewBox="0 0 760 386" role="img" aria-label="Camadas de proteção do endpoint" font-family="'Source Sans 3',system-ui,sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#504e4b"/></marker></defs><text font-size="16" font-weight="700" fill="#2d2a27" text-anchor="start"><tspan x="24" y="30.0">Camadas de proteção do endpoint</tspan></text><text font-size="12.5" font-weight="400" fill="#504e4b" text-anchor="start"><tspan x="24" y="52.0">Prevenir, reduzir superfície, detectar e responder</tspan></text><rect x="24" y="76" width="712" height="50" rx="10" fill="#fff5e3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="14" font-weight="700" fill="#2d2a27" text-anchor="start"><tspan x="40" y="106.0">Gestão de vulnerabilidades</tspan></text><text font-size="12" font-weight="400" fill="#504e4b" text-anchor="end"><tspan x="720" y="105.5">inventário de software e recomendações</tspan></text><rect x="24" y="134" width="712" height="50" rx="10" fill="#fff5e3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="14" font-weight="700" fill="#2d2a27" text-anchor="start"><tspan x="40" y="164.0">Redução de superfície de ataque</tspan></text><text font-size="12" font-weight="400" fill="#504e4b" text-anchor="end"><tspan x="720" y="163.5">regras ASR, controle de app, proteção de rede</tspan></text><rect x="24" y="192" width="712" height="50" rx="10" fill="#fff5e3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="14" font-weight="700" fill="#2d2a27" text-anchor="start"><tspan x="40" y="222.0">Proteção de última geração</tspan></text><text font-size="12" font-weight="400" fill="#504e4b" text-anchor="end"><tspan x="720" y="221.5">Microsoft Defender Antivírus com nuvem</tspan></text><rect x="24" y="250" width="712" height="50" rx="10" fill="#ffe2d3" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="14" font-weight="700" fill="#2d2a27" text-anchor="start"><tspan x="40" y="280.0">EDR</tspan></text><text font-size="12" font-weight="400" fill="#504e4b" text-anchor="end"><tspan x="720" y="279.5">sensor, alertas, linha do tempo, isolamento</tspan></text><rect x="24" y="308" width="712" height="50" rx="10" fill="#2d2a27" stroke="#b9b1ab" stroke-width="1.25"/><text font-size="14" font-weight="700" fill="#fff5e3" text-anchor="start"><tspan x="40" y="338.0">Investigação e resposta automatizadas</tspan></text><text font-size="12" font-weight="400" fill="#e9dccb" text-anchor="end"><tspan x="720" y="337.5">AIR e interrupção automática de ataques</tspan></text></svg><figcaption>Componentes do Defender for Endpoint. Diagrama autoral.</figcaption></figure>
+<h2 id="onboarding"><span class="n">02</span>Onboarding passo a passo</h2>
+<ol class="steps"><li><b>Conecte o Intune</b>No portal do Defender: <span class="mpath"><b>Configurações</b><i>›</i><b>Pontos de extremidade</b><i>›</i><b>Recursos avançados</b></span>, ative a conexão com o Intune.</li><li><b>Crie a política de EDR</b>No Intune: <span class="mpath"><b>Segurança de ponto de extremidade</b><i>›</i><b>Detecção e resposta</b></span>, com o pacote de onboarding automático do conector.</li><li><b>Piloto</b>Grupo de 30 a 50 máquinas da TI. Valide no portal se aparecem como <i>Integrado</i> e rode o teste de detecção oficial.</li><li><b>Antivírus</b>Política de antivírus com proteção na nuvem alta, envio de amostras e proteção contra adulteração (tamper protection) ligada.</li><li><b>Servidores</b>Windows Server 2016+ e Linux via Defender for Cloud ou pacote unificado; servidores críticos em grupo próprio com automação semi.</li><li><b>Expansão</b>Ondas por departamento até 100% dos dispositivos; acompanhe <i>Inventário de dispositivos › Status de integração</i>.</li></ol>
+<h2 id="asr"><span class="n">03</span>Regras ASR e EDR em modo bloqueio</h2>
+<p>As regras de redução de superfície de ataque bloqueiam comportamentos comuns de malware. Comece em auditoria, meça, crie exclusões pontuais e só então bloqueie.</p><div class="tbl"><table><thead><tr><th>Regra</th><th>Prioridade</th></tr></thead><tbody><tr><td>Bloquear roubo de credenciais do LSASS</td><td>Alta</td></tr><tr><td>Bloquear processos filhos criados por apps do Office</td><td>Alta</td></tr><tr><td>Bloquear executáveis vindos de e-mail e webmail</td><td>Alta</td></tr><tr><td>Bloquear scripts ofuscados</td><td>Média</td></tr><tr><td>Bloquear chamadas Win32 de macros do Office</td><td>Média</td></tr><tr><td>Proteção avançada contra ransomware</td><td>Média</td></tr></tbody></table></div><ul><li>Ative <b>EDR em modo bloqueio</b>: bloqueia artefatos maliciosos mesmo quando o AV principal é de outro fabricante.</li><li>Configure <b>grupos de dispositivos</b> com nível de automação: completo para estações, semi para servidores críticos.</li><li>Defina quem pode <b>isolar</b> máquinas e coletar pacotes de investigação.</li></ul>
+<h2 id="operacao"><span class="n">04</span>Operação diária</h2>
+<ul><li>Fila de incidentes no Defender XDR revisada várias vezes ao dia, com classificação (verdadeiro/falso positivo).</li><li>Painel de vulnerabilidades: top 10 recomendações por exposição tratadas no ciclo de patches.</li><li>Relatório mensal: % integrados, % com AV atualizado, regras ASR em bloqueio, incidentes por severidade, tempo médio de resposta.</li><li>Dispositivos sem comunicação há mais de 7 dias: investigar (desligado, sensor quebrado ou desinstalado).</li></ul><div class="call warn"><b class="t">Tamper protection</b><p>Sem proteção contra adulteração, um atacante com privilégio local desliga o Defender antes de agir. Ative pelo Intune para todos.</p></div>
+<h2 id="checklist"><span class="n">05</span>Checklist</h2>
+<div class="ck-bar"><span id="ck-count">0 concluídos</span><button type="button" id="ck-reset">Limpar marcações</button></div><h3>Preparação</h3><ul class="checklist"><li><label><input type="checkbox" data-k="c1"><span>Licença e plano definidos</span></label></li><li><label><input type="checkbox" data-k="c2"><span>Intune conectado</span></label></li><li><label><input type="checkbox" data-k="c3"><span>RBAC por equipe</span></label></li></ul><h3>Implantação</h3><ul class="checklist"><li><label><input type="checkbox" data-k="c4"><span>Piloto validado com teste de detecção</span></label></li><li><label><input type="checkbox" data-k="c5"><span>Política de AV com tamper protection</span></label></li><li><label><input type="checkbox" data-k="c6"><span>100% integrados</span></label></li><li><label><input type="checkbox" data-k="c7"><span>Servidores com grupo próprio</span></label></li></ul><h3>Endurecimento</h3><ul class="checklist"><li><label><input type="checkbox" data-k="c8"><span>ASR em auditoria por 30 dias</span></label></li><li><label><input type="checkbox" data-k="c9"><span>ASR principais em bloqueio</span></label></li><li><label><input type="checkbox" data-k="c10"><span>EDR em modo bloqueio</span></label></li><li><label><input type="checkbox" data-k="c11"><span>Relatório mensal ativo</span></label></li></ul>
+<h2 id="fontes"><span class="n">06</span>Fontes para aprofundar</h2>
+<ul><li><a href="https://learn.microsoft.com/pt-br/defender-endpoint/deployment-strategy" target="_blank" rel="noopener">Implantar o Microsoft Defender for Endpoint</a></li><li><a href="https://learn.microsoft.com/pt-br/defender-endpoint/attack-surface-reduction-rules-reference" target="_blank" rel="noopener">Regras de redução da superfície de ataque</a></li><li><a href="https://learn.microsoft.com/pt-br/defender-endpoint/edr-in-block-mode" target="_blank" rel="noopener">EDR no modo de bloqueio</a></li></ul>
+
+<div class="call ok"><b class="t">Quer um guia sobre outro tema?</b><p>Faça um <a href="../pedidos/">pedido de guia</a>: os temas mais pedidos viram novos guias.</p></div><div class="call"><p>© 2026 André Ferreira · Guia sob licença <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Material independente, escrito com palavras próprias a partir de documentação pública e experiência de campo. Marcas citadas pertencem aos seus donos. Fornecido sem garantia; valide em laboratório antes de aplicar em produção. Diagramas autorais. Consultado em novembro de 2026.</p></div>
+</article>
+
+<aside class="gtoc" aria-label="Nesta página"><span class="label">Nesta página</span><ol>
+<li><a href="#antes">00 · Antes de começar</a></li><li><a href="#arquitetura">01 · Arquitetura</a></li><li><a href="#onboarding">02 · Onboarding passo a passo</a></li><li><a href="#asr">03 · Regras ASR e EDR em modo bloqueio</a></li><li><a href="#operacao">04 · Operação diária</a></li><li><a href="#checklist">05 · Checklist</a></li><li><a href="#fontes">06 · Fontes</a></li>
+</ol></aside>
+</div>
+<script>
+(function(){
+  var KEY='defender-endpoint-implantacao-checklist', st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var boxes=document.querySelectorAll('.checklist input');
+  function upd(){var n=0;boxes.forEach(function(b){if(b.checked)n++});var c=document.getElementById('ck-count');if(c)c.textContent=n+' de '+boxes.length+' concluídos';}
+  boxes.forEach(function(b){b.checked=!!st[b.dataset.k];b.addEventListener('change',function(){st[b.dataset.k]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}upd();});});
+  var r=document.getElementById('ck-reset');if(r)r.addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});st={};try{localStorage.removeItem(KEY)}catch(e){}upd();});
+  upd();
+  var links=document.querySelectorAll('.gtoc a'), secs=[].map.call(links,function(a){return document.querySelector(a.getAttribute('href'))});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'0px 0px -70% 0px'});secs.forEach(function(s){s&&io.observe(s)});}
+})();
+</script>
+</main>
+<footer class="in foot">
+  <a class="logo" href="../../" aria-label="Início">A<span>/</span>F</a>
+  <nav aria-label="Rodapé"><a href="../../">Início</a><a href="../../artigos/">Artigos</a><a href="../">Guias</a><a href="../../#contato">Contato</a><a href="https://www.linkedin.com/in/andreferreira-infrati/" target="_blank" rel="noopener">LinkedIn</a></nav>
+  <small>© 2026 André Ferreira · Guias sob licença CC BY-NC 4.0</small>
+</footer>
+</div>
+<script data-goatcounter="https://andreferreira.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
