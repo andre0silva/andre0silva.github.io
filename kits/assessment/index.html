@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kit Assessment: auditoria de segurança de identidade no Entra ID e M365 · André Ferreira</title>
+<meta name="description" content="Script somente leitura com 14 checagens de segurança de identidade no Microsoft Entra ID e Microsoft 365, nota geral e relatório HTML executivo.">
+<meta property="og:title" content="Kit Assessment: auditoria de segurança de identidade no Entra ID e M365 · André Ferreira">
+<meta property="og:description" content="Script somente leitura com 14 checagens de segurança de identidade no Microsoft Entra ID e Microsoft 365, nota geral e relatório HTML executivo.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://andre0silva.github.io/kits/assessment/">
+<meta property="og:image" content="https://andre0silva.github.io/assets/andre.jpg">
+<link rel="canonical" href="https://andre0silva.github.io/kits/assessment/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232d2a27'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='14' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EAF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css?v=20261030d">
+</head>
+<body>
+<div class="frame">
+<header class="in top">
+  <a class="logo" href="../../" aria-label="André Ferreira, início">A<span>/</span>F</a>
+  <nav aria-label="Seções"><a href="../../#projetos">Projetos</a><a href="../../artigos/">Artigos</a><a href="../../guias/">Guias</a><a href="../../kits/" aria-current="page">Kits</a><a href="../../#contato">Contato</a></nav>
+</header>
+<main class="in">
+<style>
+.kit-wrap{max-width:82ch;padding-bottom:clamp(48px,7vw,80px)}
+.kit-wrap h2{font-size:clamp(1.45rem,2.8vw,1.85rem);font-weight:800;margin:52px 0 14px}
+.kit-wrap h3{font-size:1.1rem;font-weight:700;margin:24px 0 8px}
+.kit-wrap p{margin:0 0 14px}
+.kit-wrap ul{margin:0 0 16px;padding-left:22px}.kit-wrap li{margin-bottom:7px}.kit-wrap li::marker{color:var(--mark)}
+code{font-family:var(--mono);font-size:.86em;background:var(--panel);border-radius:4px;padding:1px 5px}
+.call{border-left:3px solid var(--accent);background:var(--mark-soft);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0}
+.call.ok{border-color:var(--sage);background:var(--accent-soft)}
+.call b.t{display:block;margin-bottom:4px}.call p:last-child{margin-bottom:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0 22px}
+.tbl table{border-collapse:collapse;width:100%;font-size:.93rem}
+.tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--panel)}
+.tbl tr:last-child td{border-bottom:0}.tbl td.c{text-align:center}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 20px}
+.kv div{background:var(--panel);border-radius:10px;padding:12px 14px}
+.kv b{display:block;font-family:var(--display);font-stretch:112%;font-size:1.25rem}.kv span{font-size:.84rem;color:var(--muted)}
+.buy{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:22px 0}
+.buy .price{font-family:var(--display);font-weight:800;font-size:1.9rem}
+.buy .price small{display:block;font-family:inherit;font-size:.78rem;font-weight:500;color:var(--muted)}
+.buy .btns{display:flex!important;flex-wrap:wrap;gap:10px;margin-left:auto}
+.qa{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;background:var(--card)}
+.qa summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;display:flex;gap:10px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"+";font-family:var(--mono);color:var(--mark);width:12px;flex:none}
+.qa[open] summary::before{content:"\2212"}
+.qa div{padding:0 14px 12px 36px}.qa div p:last-child{margin-bottom:0}
+.kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:20px 0 40px}
+.kits a{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;color:var(--fg)}
+.kits a:hover{border-color:var(--accent)}
+.kits b{font-size:1.1rem}.kits span.p{font-family:var(--display);font-weight:800;font-size:1.3rem;margin-top:auto}
+.kits small{color:var(--muted)}
+</style>
+<div class="ph" style="padding-bottom:12px">
+<p class="crumb"><a href="../../">Início</a> / <a href="../">Kits</a> / Assessment</p>
+<span class="chip">Kit</span> <span class="chip m">Segurança</span>
+<h1 style="margin-top:12px">Kit Assessment: auditoria de segurança de identidade no Entra ID e no Microsoft 365</h1>
+<p class="sub">14 checagens somente leitura, nota geral e relatório HTML executivo para saber onde o tenant está exposto e o que corrigir primeiro.</p>
+<div class="intro-meta"><span class="chip m">Microsoft Entra ID</span><span class="chip m">Microsoft 365</span><span class="chip m">Acesso Condicional</span><span class="chip m">PowerShell</span></div>
+<span class="bar"></span>
+</div>
+<div class="kit-wrap">
+<div class="kv"><div><b>14 checagens</b><span>identidade, acesso, aplicativos e licenças</span></div><div><b>Somente leitura</b><span>nada é alterado no tenant</span></div><div><b>Nota 0 a 100</b><span>ponderada por severidade</span></div><div><b>12 meses</b><span>de atualizações</span></div></div>
+<div class="buy"><div class="price">R$ 147<small>Pagamento único · Pix, boleto ou cartão · 7 dias de garantia</small></div><div class="btns"><a class="btn primary" data-buy="assessment" href="https://pay.kiwify.com.br/0B90Vm2" target="_blank" rel="noopener">Comprar o kit</a><a class="btn" href="#free">Ver a versão free</a></div></div>
+<h2>O problema</h2>
+<p>Ninguém sabe ao certo quantos usuários estão sem MFA, quantos Administradores Globais existem ou quais aplicativos podem ler todos os e-mails da empresa. Essas são as portas que um atacante procura primeiro, e o portal não mostra tudo num lugar só.</p>
+<h2>O que o assessment verifica</h2>
+<div class="tbl"><table><thead><tr><th>Categoria</th><th>Checagens</th></tr></thead><tbody><tr><td>Identidade</td><td>Usuários sem MFA · administradores sem MFA · excesso de Administradores Globais · contas inativas · convidados inativos</td></tr><tr><td>Acesso</td><td>Security Defaults × Acesso Condicional · bloqueio de autenticação legada · políticas esquecidas em modo relatório</td></tr><tr><td>Aplicativos</td><td>Consentimento de usuários · permissões padrão · apps com permissões de alto privilégio no Graph · segredos e certificados vencendo</td></tr><tr><td>Licenças</td><td>Contas desabilitadas com licença · licenças contratadas e paradas</td></tr></tbody></table></div>
+<h2>O que você recebe</h2>
+<ul><li>Script <code>Invoke-M365Assessment.ps1</code>, somente leitura, que funciona com o papel <b>Global Reader</b>.</li><li>Relatório HTML executivo com nota geral, placar por status e recomendação para cada achado.</li><li>CSV com a lista de itens de cada checagem (usuários, apps, políticas).</li><li>Checklist de remediação em PDF: o que fazer, onde e em que ordem.</li><li>Relatório de exemplo para você ver o resultado antes de rodar.</li></ul>
+<div class="call ok"><b class="t">Para consultores</b><p>A licença permite rodar o assessment nos clientes que você atende e entregar o relatório a eles. É um ótimo primeiro entregável de um projeto de segurança.</p></div>
+<h2 id="free">Free × kit completo</h2>
+<p>Três checagens essenciais são gratuitas no GitHub: <a href="https://github.com/andre0silva/m365-assessment" target="_blank" rel="noopener">m365-assessment</a>.</p>
+<div class="tbl"><table><thead><tr><th>Recurso</th><th>Free</th><th>Kit</th></tr></thead><tbody><tr><td>MFA, Administradores Globais e autenticação legada</td><td class="c">✓</td><td class="c">✓</td></tr><tr><td>Administradores sem MFA</td><td class="c">—</td><td class="c">✓</td></tr><tr><td>Contas e convidados inativos</td><td class="c">—</td><td class="c">✓</td></tr><tr><td>Licenças paradas</td><td class="c">—</td><td class="c">✓</td></tr><tr><td>Acesso Condicional e políticas em modo relatório</td><td class="c">—</td><td class="c">✓</td></tr><tr><td>Consentimento e permissões de aplicativos</td><td class="c">—</td><td class="c">✓</td></tr><tr><td>Segredos e certificados vencendo</td><td class="c">—</td><td class="c">✓</td></tr><tr><td>Nota geral e relatório HTML executivo</td><td class="c">—</td><td class="c">✓</td></tr><tr><td>Checklist de remediação</td><td class="c">—</td><td class="c">✓</td></tr><tr><td>Atualizações por 12 meses</td><td class="c">—</td><td class="c">✓</td></tr></tbody></table></div>
+<h2>Perguntas frequentes</h2>
+<details class="qa"><summary>O script altera alguma configuração?</summary><div><p>Não. Ele usa apenas permissões de leitura do Microsoft Graph e grava os resultados em arquivos locais.</p></div></details><details class="qa"><summary>Preciso de Entra ID P1?</summary><div><p>Não para a maioria das checagens. As de inatividade usam dados de login, que exigem P1; sem ele, elas aparecem como não avaliadas.</p></div></details><details class="qa"><summary>Como recebo o kit?</summary><div><p>Logo após a confirmação do pagamento, você recebe por e-mail o acesso à área de membros da Kiwify, com o pacote ZIP para download.</p></div></details><details class="qa"><summary>Posso usar nos clientes que atendo?</summary><div><p>Sim. A licença individual vale para 1 profissional em quantos ambientes ele administrar, inclusive de clientes. Não é permitido revender ou redistribuir o kit.</p></div></details><details class="qa"><summary>E se não servir para mim?</summary><div><p>Você tem 7 dias de garantia pela própria plataforma de pagamento, sem precisar justificar.</p></div></details><details class="qa"><summary>Tem nota fiscal e licença para a empresa?</summary><div><p>Sim. Para comprar com nota fiscal ou licença corporativa (até 5 administradores), escreva para <a href="mailto:andre.asf@hotmail.com">andre.asf@hotmail.com</a>.</p></div></details><details class="qa"><summary>Recebo atualizações?</summary><div><p>Sim, por 12 meses. Novas versões são publicadas na mesma área de membros.</p></div></details>
+<div class="buy"><div class="price">R$ 147<small>Pagamento único · Pix, boleto ou cartão · 7 dias de garantia</small></div><div class="btns"><a class="btn primary" data-buy="assessment" href="https://pay.kiwify.com.br/0B90Vm2" target="_blank" rel="noopener">Comprar o kit</a><a class="btn" href="#free">Ver a versão free</a></div></div>
+</div>
+</main>
+<footer class="in foot">
+  <a class="logo" href="../../" aria-label="Início">A<span>/</span>F</a>
+  <nav aria-label="Rodapé"><a href="../../">Início</a><a href="../../artigos/">Artigos</a><a href="../../guias/">Guias</a><a href="../../kits/">Kits</a><a href="../../#contato">Contato</a><a href="https://www.linkedin.com/in/andreferreira-infrati/" target="_blank" rel="noopener">LinkedIn</a></nav>
+  <small>© 2026 André Ferreira · Now Technology Soluções em Tecnologia</small>
+</footer>
+</div>
+<script data-goatcounter="https://andreferreira.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>document.querySelectorAll('a[data-buy]').forEach(function(a){a.addEventListener('click',function(){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'compra-'+a.dataset.buy,event:true})})})</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kit GMUD: modelos de Gestão de Mudança que passam no CAB · André Ferreira</title>
+<meta name="description" content="Modelos editáveis em Word e Markdown para gestão de mudanças de TI: GMUD, exemplo preenchido, rollback, runbook, RACI, checklists e comunicados.">
+<meta property="og:title" content="Kit GMUD: modelos de Gestão de Mudança que passam no CAB · André Ferreira">
+<meta property="og:description" content="Modelos editáveis em Word e Markdown para gestão de mudanças de TI: GMUD, exemplo preenchido, rollback, runbook, RACI, checklists e comunicados.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://andre0silva.github.io/kits/gmud/">
+<meta property="og:image" content="https://andre0silva.github.io/assets/andre.jpg">
+<link rel="canonical" href="https://andre0silva.github.io/kits/gmud/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232d2a27'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='14' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EAF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../assets/site.css?v=20261030d">
+</head>
+<body>
+<div class="frame">
+<header class="in top">
+  <a class="logo" href="../../" aria-label="André Ferreira, início">A<span>/</span>F</a>
+  <nav aria-label="Seções"><a href="../../#projetos">Projetos</a><a href="../../artigos/">Artigos</a><a href="../../guias/">Guias</a><a href="../../kits/" aria-current="page">Kits</a><a href="../../#contato">Contato</a></nav>
+</header>
+<main class="in">
+<style>
+.kit-wrap{max-width:82ch;padding-bottom:clamp(48px,7vw,80px)}
+.kit-wrap h2{font-size:clamp(1.45rem,2.8vw,1.85rem);font-weight:800;margin:52px 0 14px}
+.kit-wrap h3{font-size:1.1rem;font-weight:700;margin:24px 0 8px}
+.kit-wrap p{margin:0 0 14px}
+.kit-wrap ul{margin:0 0 16px;padding-left:22px}.kit-wrap li{margin-bottom:7px}.kit-wrap li::marker{color:var(--mark)}
+code{font-family:var(--mono);font-size:.86em;background:var(--panel);border-radius:4px;padding:1px 5px}
+.call{border-left:3px solid var(--accent);background:var(--mark-soft);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0}
+.call.ok{border-color:var(--sage);background:var(--accent-soft)}
+.call b.t{display:block;margin-bottom:4px}.call p:last-child{margin-bottom:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:12px 0 22px}
+.tbl table{border-collapse:collapse;width:100%;font-size:.93rem}
+.tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--panel)}
+.tbl tr:last-child td{border-bottom:0}.tbl td.c{text-align:center}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 20px}
+.kv div{background:var(--panel);border-radius:10px;padding:12px 14px}
+.kv b{display:block;font-family:var(--display);font-stretch:112%;font-size:1.25rem}.kv span{font-size:.84rem;color:var(--muted)}
+.buy{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:22px 0}
+.buy .price{font-family:var(--display);font-weight:800;font-size:1.9rem}
+.buy .price small{display:block;font-family:inherit;font-size:.78rem;font-weight:500;color:var(--muted)}
+.buy .btns{display:flex!important;flex-wrap:wrap;gap:10px;margin-left:auto}
+.qa{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;background:var(--card)}
+.qa summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style:none;display:flex;gap:10px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"+";font-family:var(--mono);color:var(--mark);width:12px;flex:none}
+.qa[open] summary::before{content:"\2212"}
+.qa div{padding:0 14px 12px 36px}.qa div p:last-child{margin-bottom:0}
+.kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:20px 0 40px}
+.kits a{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;color:var(--fg)}
+.kits a:hover{border-color:var(--accent)}
+.kits b{font-size:1.1rem}.kits span.p{font-family:var(--display);font-weight:800;font-size:1.3rem;margin-top:auto}
+.kits small{color:var(--muted)}
+</style>
+<div class="ph" style="padding-bottom:12px">
+<p class="crumb"><a href="../../">Início</a> / <a href="../">Kits</a> / GMUD</p>
+<span class="chip">Kit</span> <span class="chip m">Processos</span>
+<h1 style="margin-top:12px">Kit GMUD: modelos de Gestão de Mudança que passam no CAB</h1>
+<p class="sub">Modelos editáveis em Word e Markdown para planejar, aprovar, executar e encerrar mudanças de TI sem retrabalho.</p>
+<div class="intro-meta"><span class="chip m">ITIL</span><span class="chip m">Change Management</span><span class="chip m">CAB</span><span class="chip m">Runbook</span></div>
+<span class="bar"></span>
+</div>
+<div class="kit-wrap">
+<div class="kv"><div><b>7 modelos</b><span>da GMUD ao comunicado</span></div><div><b>Word + Markdown</b><span>edite onde preferir</span></div><div><b>1 exemplo real</b><span>GMUD preenchida de ponta a ponta</span></div><div><b>12 meses</b><span>de atualizações</span></div></div>
+<div class="buy"><div class="price">R$ 97<small>Pagamento único · Pix, boleto ou cartão · 7 dias de garantia</small></div><div class="btns"><a class="btn primary" data-buy="gmud" href="https://pay.kiwify.com.br/YSAqmLY" target="_blank" rel="noopener">Comprar o kit</a><a class="btn" href="#free">Ver a versão free</a></div></div>
+<h2>O problema</h2>
+<p>A GMUD volta do CAB pelos mesmos motivos: <b>rollback genérico</b>, <b>sem evidência de teste</b>, <b>risco sem mitigação</b>. Cada volta custa uma semana e a mudança fica parada. Os modelos deste kit obrigam a responder essas perguntas antes da reunião.</p>
+<h2>O que vem no kit</h2>
+<div class="tbl"><table><thead><tr><th>Modelo</th><th>Para que serve</th></tr></thead><tbody><tr><td>GMUD completa</td><td>Identificação, escopo, impacto e risco, execução, validação, rollback, comunicação, aprovações e encerramento</td></tr><tr><td>GMUD de exemplo preenchida</td><td>Mudança real de MFA via Acesso Condicional, para calibrar o nível de detalhe</td></tr><tr><td>Plano de rollback</td><td>Linha de base, critérios objetivos de acionamento e ponto de não retorno</td></tr><tr><td>Runbook operacional</td><td>Para entregar o serviço à operação: rotinas, monitoramento, problemas conhecidos e escalonamento</td></tr><tr><td>Matriz RACI</td><td>Quem executa, aprova, é consultado e informado em cada etapa</td></tr><tr><td>Checklists</td><td>Antes de submeter, antes de executar e depois de executar, com os motivos mais comuns de reprovação</td></tr><tr><td>Comunicados</td><td>E-mails prontos de aviso prévio, início, conclusão e rollback</td></tr></tbody></table></div>
+<h2 id="free">Free × kit completo</h2>
+<p>O modelo de GMUD em Markdown é gratuito no GitHub: <a href="https://github.com/andre0silva/gmud-templates" target="_blank" rel="noopener">gmud-templates</a>.</p>
+<div class="tbl"><table><thead><tr><th>Recurso</th><th>Free</th><th>Kit</th></tr></thead><tbody><tr><td>Modelo de GMUD em Markdown</td><td class="c">✓</td><td class="c">✓</td></tr><tr><td>Modelos em Word formatados</td><td class="c">—</td><td class="c">✓</td></tr><tr><td>GMUD de exemplo preenchida</td><td class="c">—</td><td class="c">✓</td></tr><tr><td>Plano de rollback</td><td class="c">—</td><td class="c">✓</td></tr><tr><td>Runbook operacional</td><td class="c">—</td><td class="c">✓</td></tr><tr><td>Matriz RACI</td><td class="c">—</td><td class="c">✓</td></tr><tr><td>Checklists</td><td class="c">—</td><td class="c">✓</td></tr><tr><td>Modelos de comunicado</td><td class="c">—</td><td class="c">✓</td></tr><tr><td>Atualizações por 12 meses</td><td class="c">—</td><td class="c">✓</td></tr></tbody></table></div>
+<h2>Perguntas frequentes</h2>
+<details class="qa"><summary>Funciona com ServiceNow, Jira ou GLPI?</summary><div><p>Sim. Os modelos definem o conteúdo da mudança; você copia as seções para os campos da sua ferramenta ou anexa o documento.</p></div></details><details class="qa"><summary>Como recebo o kit?</summary><div><p>Logo após a confirmação do pagamento, você recebe por e-mail o acesso à área de membros da Kiwify, com o pacote ZIP para download.</p></div></details><details class="qa"><summary>Posso usar nos clientes que atendo?</summary><div><p>Sim. A licença individual vale para 1 profissional em quantos ambientes ele administrar, inclusive de clientes. Não é permitido revender ou redistribuir o kit.</p></div></details><details class="qa"><summary>E se não servir para mim?</summary><div><p>Você tem 7 dias de garantia pela própria plataforma de pagamento, sem precisar justificar.</p></div></details><details class="qa"><summary>Tem nota fiscal e licença para a empresa?</summary><div><p>Sim. Para comprar com nota fiscal ou licença corporativa (até 5 administradores), escreva para <a href="mailto:andre.asf@hotmail.com">andre.asf@hotmail.com</a>.</p></div></details><details class="qa"><summary>Recebo atualizações?</summary><div><p>Sim, por 12 meses. Novas versões são publicadas na mesma área de membros.</p></div></details>
+<div class="buy"><div class="price">R$ 97<small>Pagamento único · Pix, boleto ou cartão · 7 dias de garantia</small></div><div class="btns"><a class="btn primary" data-buy="gmud" href="https://pay.kiwify.com.br/YSAqmLY" target="_blank" rel="noopener">Comprar o kit</a><a class="btn" href="#free">Ver a versão free</a></div></div>
+</div>
+</main>
+<footer class="in foot">
+  <a class="logo" href="../../" aria-label="Início">A<span>/</span>F</a>
+  <nav aria-label="Rodapé"><a href="../../">Início</a><a href="../../artigos/">Artigos</a><a href="../../guias/">Guias</a><a href="../../kits/">Kits</a><a href="../../#contato">Contato</a><a href="https://www.linkedin.com/in/andreferreira-infrati/" target="_blank" rel="noopener">LinkedIn</a></nav>
+  <small>© 2026 André Ferreira · Now Technology Soluções em Tecnologia</small>
+</footer>
+</div>
+<script data-goatcounter="https://andreferreira.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>document.querySelectorAll('a[data-buy]').forEach(function(a){a.addEventListener('click',function(){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'compra-'+a.dataset.buy,event:true})})})</script>
+</body>
+</html>
